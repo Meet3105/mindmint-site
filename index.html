@@ -3,598 +3,1062 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mindmint.co.in | Digital Service Studio, Products & Financial Advisory</title>
-    <meta name="description" content="mindmint.co.in — Digital service studio offering custom landing pages, portfolio sites, graphic design, useful digital products, and finance & tax advisory.">
-    <link rel="icon" type="image/svg+xml" href="mindmint-logo.svg">
+    <title>ChatGPT Prompt Pack (.xlsx) — mindmint.co.in</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
                     },
                     colors: {
-                        mint: {
-                            50: '#ECFDF5',
-                            100: '#D1FAE5',
-                            200: '#A7F3D0',
-                            400: '#34D399',
-                            500: '#10B981',
-                            600: '#059669',
-                            700: '#047857',
-                            900: '#064E3B',
-                        },
-                        slate: {
-                            50: '#F8FAFC',
-                            100: '#F1F5F9',
-                            200: '#E2E8F0',
-                            300: '#CBD5E1',
-                            400: '#94A3B8',
-                            500: '#64748B',
-                            600: '#475569',
-                            700: '#334155',
-                            800: '#1E293B',
-                            850: '#162032',
-                            900: '#0F172A',
-                        }
+                        paper: '#FAF9F6',
+                        surface: '#F2F0EA',
+                        ink: '#111111',
+                        muted: '#575650',
+                        rule: '#E5E5E0',
+                        accent: '#14452F',
+                        accentHover: '#0D3020',
+                        accentTint: '#EAF1ED',
                     },
-                    boxShadow: {
-                        'mint': '0 10px 30px -10px rgba(5, 150, 105, 0.24)',
-                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    borderRadius: {
+                        none: '0px',
+                        sm: '2px',
+                        DEFAULT: '2px',
                     }
                 }
             }
         }
     </script>
+
     <style>
-        html, body { max-width: 100%; overflow-x: hidden; background-color: #F8FAFC; color: #0F172A; }
-        .mint-grid-bg { background-image: radial-gradient(rgba(5, 150, 105, 0.13) 1px, transparent 1px); background-size: 24px 24px; }
-        .glass-nav { background: rgba(248, 250, 252, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .tab-active { background-color: #059669; color: #FFFFFF; box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.28); }
-        .tab-inactive { background-color: transparent; color: #475569; }
-        .tab-inactive:hover { background-color: #ECFDF5; color: #047857; }
+        /* Strict flat surface enforcement: no shadows, no blur */
+        * {
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        body {
+            background-color: #FAF9F6;
+            color: #111111;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        .display-h1 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+        }
+
+        .display-h2 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .display-price {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(3.75rem, 6vw, 5.25rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        /* Crisp focus ring */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #14452F;
+            outline-offset: 2px;
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-mint-100 selection:text-mint-900 flex flex-col min-h-screen">
-    <div id="toast-container" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
+<body class="bg-paper text-ink antialiased overflow-x-hidden selection:bg-accentTint selection:text-accent">
 
-    <!-- STICKY NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <a href="#home" onclick="switchView('all')" class="flex items-center gap-3 group focus:outline-none min-h-[44px]">
-                    <div class="w-11 h-11 rounded-xl bg-slate-900 flex items-center justify-center shadow-xs group-hover:bg-slate-800 border border-slate-800 transition-all duration-300 shrink-0">
-                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="mintTechGradNav" x1="6" y1="8" x2="30" y2="28" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#34D399"/>
-                                    <stop offset="100%" stop-color="#059669"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M10 6H7C6.44772 6 6 6.44772 6 7V10" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.7"/>
-                            <path d="M26 30H29C29.5523 30 30 29.5523 30 29V26" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.7"/>
-                            <path d="M9.5 25.5V12.5L18 19.5L26.5 12.5V25.5" stroke="url(#mintTechGradNav)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="26.5" cy="9.5" r="2.2" fill="#34D399"/>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 leading-none">
-                            mind<span class="text-mint-600">mint</span><span class="text-slate-500 font-semibold text-base">.co.in</span>
-                        </span>
-                        <span class="text-[10px] font-semibold text-slate-500 tracking-widest uppercase mt-1">Digital Service Studio</span>
-                    </div>
+    <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-paper border-b border-rule">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Flat Custom Typographic + SVG Logo for mindmint.co.in -->
+                <a href="#" class="inline-flex items-center gap-2.5 group" aria-label="mindmint.co.in Home">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="0.5" y="0.5" width="19" height="19" stroke="#111111" stroke-width="1"/>
+                        <rect x="3" y="3" width="6" height="6" fill="#14452F"/>
+                        <rect x="11" y="3" width="6" height="6" fill="#111111"/>
+                        <rect x="3" y="11" width="6" height="6" fill="#111111"/>
+                        <rect x="11" y="11" width="6" height="6" stroke="#14452F" stroke-width="1"/>
+                    </svg>
+                    <span class="font-mono text-sm font-medium tracking-tight text-ink">
+                        <span class="text-accent">m</span>ind<span class="text-accent">m</span>int<span class="text-muted">.co.in</span>
+                    </span>
                 </a>
 
-                <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/80" aria-label="Main Navigation">
-                    <a href="#home" onclick="switchView('all')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-mint-700 hover:bg-white transition-all">Home &amp; Services</a>
-                    <a href="#products" onclick="switchView('all')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-mint-700 hover:bg-white transition-all flex items-center gap-1.5">
-                        <span>Our Products</span>
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-mint-100 text-mint-700">3</span>
+                <!-- Desktop Navigation & Primary Action -->
+                <div class="hidden md:flex items-center gap-7">
+                    <nav class="flex items-center gap-6 text-sm text-muted">
+                        <a href="#workbook" class="hover:text-ink transition-colors">Workbook</a>
+                        <a href="#sheets" class="hover:text-ink transition-colors">Sheets</a>
+                        <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
+                        <button type="button" class="open-terms-modal hover:text-ink transition-colors">Terms</button>
+                    </nav>
+                    <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
+                    <a href="mailto:Work@mindmint.co.in" class="font-mono text-xs text-muted hover:text-ink transition-colors">
+                        Work@mindmint.co.in
                     </a>
-                    <a href="#contact" onclick="switchView('all')" class="px-4 py-2 rounded-full text-sm font-medium text-slate-700 hover:text-mint-700 hover:bg-white transition-all">Contact Us</a>
-                </nav>
+                    <button type="button" class="open-checkout-modal inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
+                        Buy &mdash; &#8377;99
+                    </button>
+                </div>
 
-                <div class="flex items-center gap-3">
-                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-slate-900 hover:bg-mint-600 text-white font-semibold text-sm shadow-xs hover:shadow-mint transition-all duration-200">
-                        <span>Get in Touch</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
-                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Menu" class="md:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-mint-50 hover:text-mint-700 focus:outline-none transition-colors">
-                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                <!-- Mobile Menu Button -->
+                <div class="flex md:hidden items-center gap-3">
+                    <button type="button" class="open-checkout-modal px-3 py-1.5 text-xs font-medium text-white bg-accent hover:bg-accentHover rounded-sm">
+                        Buy &mdash; &#8377;99
+                    </button>
+                    <button id="mobile-menu-btn" type="button" class="p-2 border border-rule text-ink hover:border-ink rounded-sm" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-            <a href="#home" onclick="closeMobileMenu()" class="flex items-center px-4 py-3 min-h-[44px] rounded-xl text-base font-medium text-slate-800 hover:bg-mint-50 hover:text-mint-700 transition-colors">Home &amp; Services</a>
-            <a href="#products" onclick="closeMobileMenu()" class="flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-base font-medium text-slate-800 hover:bg-mint-50 hover:text-mint-700 transition-colors">
-                <span>Our Products</span>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-mint-100 text-mint-700">3 Products</span>
-            </a>
-            <a href="#contact" onclick="closeMobileMenu()" class="flex items-center px-4 py-3 min-h-[44px] rounded-xl text-base font-medium text-slate-800 hover:bg-mint-50 hover:text-mint-700 transition-colors">Contact Us</a>
-            <div class="pt-2">
-                <a href="#contact" onclick="closeMobileMenu()" class="w-full flex justify-center items-center gap-2 px-5 py-3.5 min-h-[44px] rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-semibold text-sm transition-colors">Email: work@mindmint.co.in</a>
-            </div>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-rule px-5 py-4 space-y-1">
+            <a href="#workbook" class="mobile-link block py-2.5 text-sm text-ink border-b border-rule">Workbook</a>
+            <a href="#sheets" class="mobile-link block py-2.5 text-sm text-ink border-b border-rule">Sheets</a>
+            <a href="#pricing" class="mobile-link block py-2.5 text-sm text-ink border-b border-rule">Pricing</a>
+            <button type="button" class="mobile-link open-terms-modal w-full text-left block py-2.5 text-sm text-ink border-b border-rule">Terms</button>
+            <a href="mailto:Work@mindmint.co.in" class="block pt-3 font-mono text-xs text-muted hover:text-ink">Work@mindmint.co.in</a>
         </div>
     </header>
 
-    <main class="flex-grow">
-        <!-- HERO & SERVICES -->
-        <section id="home" class="scroll-mt-20 relative overflow-hidden mint-grid-bg pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200/80">
-            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[640px] h-[320px] bg-mint-200/35 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-mint-50 border border-mint-200 text-mint-700 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
-                        <svg class="w-4 h-4 text-mint-600 shrink-0" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 18V8L12 14L20 8V18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="20" cy="5.5" r="1.8" fill="#10B981"/>
-                        </svg>
-                        <span>Digital Service Studio &amp; Financial Advisory</span>
-                    </div>
-                    <h1 class="font-display font-extrabold text-[clamp(2rem,4.5vw,3.4rem)] text-slate-900 tracking-tight leading-[1.15] mb-6">
-                        Modern digital services &amp; trusted <span class="text-mint-600">financial advisory</span> under one roof.
-                    </h1>
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto">
-                        <strong class="text-slate-900 font-semibold">mindmint.co.in</strong> builds clean landing pages, portfolio sites, and custom websites, sells useful digital products, creates simple graphic designs, and provides reliable finance &amp; tax services.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-semibold text-sm sm:text-base shadow-mint transition-all">
-                            <span>Explore Our Products</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </a>
-                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-xl bg-white hover:bg-mint-50 text-slate-900 hover:text-mint-700 border border-slate-200 hover:border-mint-200 font-semibold text-sm sm:text-base shadow-xs transition-all">
-                            <span>Start a Project</span>
-                        </a>
-                    </div>
-                </div>
+    <main>
 
-                <!-- 4-Card Core Services -->
-                <div class="mt-16 lg:mt-24">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-mint-600">What We Do</span>
-                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-1">Core Services &amp; Capabilities</h2>
-                        </div>
-                        <p class="text-sm text-slate-500">Tailored execution for creators, startups, and growing businesses.</p>
-                    </div>
+        <!-- ==================== 2. ASYMMETRIC 2-COLUMN HERO ==================== -->
+        <section class="py-12 sm:py-16 lg:py-20 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    
+                    <!-- Left Column (~54% -> 7/12 cols on desktop, padded right) -->
+                    <div class="lg:col-span-7 lg:pr-6">
+                        <p class="font-mono text-xs tracking-wider uppercase text-accent mb-5">
+                            CHATGPT PROMPT PACK &middot; .XLSX WORKBOOK
+                        </p>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:border-mint-500/70 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center mb-5 group-hover:bg-mint-600 group-hover:text-white transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                                </div>
-                                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Web Development</h3>
-                                <p class="text-sm text-slate-600 leading-relaxed">Simple landing pages, personal &amp; professional portfolio sites, and custom websites engineered for speed and clarity.</p>
-                            </div>
-                            <button type="button" onclick="selectServiceAndScroll('Web Design & Development')" class="mt-5 min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-mint-600 hover:text-mint-700 cursor-pointer">
-                                <span>Request a site</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        <h1 class="display-h1 text-ink font-normal mb-6">
+                            29,375 unique prompts in one structured Excel workbook.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-muted max-w-2xl mb-8">
+                            Eighty sheets organized by topic&mdash;from copywriting, Facebook ads, and sales funnels to e-commerce, Excel, and resume writing. Open it in Excel or Google Sheets, pick a tab, copy a prompt, and adapt it to your own work.
+                        </p>
+
+                        <!-- Primary CTA + Secondary Text Link -->
+                        <div class="flex flex-wrap items-center gap-5 mb-10">
+                            <button type="button" class="open-checkout-modal inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
+                                Get the workbook &mdash; &#8377;99
                             </button>
-                        </div>
-
-                        <div class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:border-mint-500/70 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center mb-5 group-hover:bg-mint-600 group-hover:text-white transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                                </div>
-                                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Digital Products</h3>
-                                <p class="text-sm text-slate-600 leading-relaxed">Practical, ready-to-use digital products, AI prompt libraries, and productivity resources built to save time every day.</p>
-                            </div>
-                            <a href="#products" class="mt-5 min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-mint-600 hover:text-mint-700">
-                                <span>Browse products</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            <a href="#sheets" class="inline-flex items-center text-sm font-medium text-ink border-b border-ink pb-0.5 hover:text-accent hover:border-accent transition-colors">
+                                Browse all 79 topic sheets &darr;
                             </a>
                         </div>
 
-                        <div class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:border-mint-500/70 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center mb-5 group-hover:bg-mint-600 group-hover:text-white transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-                                </div>
-                                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Simple Graphic Design</h3>
-                                <p class="text-sm text-slate-600 leading-relaxed">Clean, impactful visual designs for social media graphics, brand identities, pitch decks, and digital marketing assets.</p>
-                            </div>
-                            <button type="button" onclick="selectServiceAndScroll('Graphic Design')" class="mt-5 min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-mint-600 hover:text-mint-700 cursor-pointer">
-                                <span>Inquire design</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </button>
-                        </div>
-
-                        <div class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:border-mint-500/70 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center mb-5 group-hover:bg-mint-600 group-hover:text-white transition-colors">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                                </div>
-                                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Finance &amp; Tax Services</h3>
-                                <p class="text-sm text-slate-600 leading-relaxed">Reliable financial consulting, bookkeeping support, and tax filing &amp; compliance services via KG Association.</p>
-                            </div>
-                            <button type="button" onclick="selectServiceAndScroll('KG Association - Finance & Tax')" class="mt-5 min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-mint-600 hover:text-mint-700 cursor-pointer">
-                                <span>Consult advisor</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                            </button>
+                        <!-- Crisp Metadata Row with 1px Top Border -->
+                        <div class="border-t border-rule pt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 font-mono text-xs text-muted">
+                            <div>One-time purchase &middot; &#8377;99</div>
+                            <div>79 topic sheets + index</div>
+                            <div>Opens in Excel &amp; Google Sheets</div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- OUR PRODUCTS -->
-        <section id="products" class="scroll-mt-20 py-20 lg:py-28 bg-gradient-to-b from-[#F0FDF4] via-[#ECFDF5]/60 to-[#F8FAFC] border-b border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                    <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-50 border border-mint-200 text-mint-700 text-xs font-bold uppercase tracking-wider mb-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-mint-600"></span>
-                            Our Ecosystem
-                        </div>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">Our Products &amp; Ventures</h2>
-                        <p class="text-slate-600 mt-3 text-base">Explore our specialized financial practice, curated digital products, and upcoming productivity platforms built under the mindmint umbrella.</p>
-                    </div>
-
-                    <div class="inline-flex flex-wrap gap-1.5 bg-mint-50/90 p-1.5 rounded-2xl border border-slate-200 self-start md:self-auto shadow-2xs" role="tablist" aria-label="Filter Products">
-                        <button type="button" onclick="filterProducts('all', this)" class="filter-btn tab-active px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">All (3)</button>
-                        <button type="button" onclick="filterProducts('finance', this)" class="filter-btn tab-inactive px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">Finance &amp; Tax</button>
-                        <button type="button" onclick="filterProducts('digital', this)" class="filter-btn tab-inactive px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">AI &amp; Productivity</button>
-                        <button type="button" onclick="filterProducts('productivity', this)" class="filter-btn tab-inactive px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">Goal Tracking</button>
-                    </div>
-                </div>
-
-                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- KG Association -->
-                    <article data-category="finance" class="product-card rounded-2xl bg-white border border-mint-100 p-7 sm:p-8 flex flex-col justify-between shadow-card hover:border-mint-600 hover:shadow-lg hover:shadow-emerald-900/5 transition-all duration-300">
-                        <div>
-                            <div class="flex items-center justify-between gap-3 mb-6">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mint-50 text-mint-700 border border-mint-200">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-mint-600"></span>
-                                    Finance &amp; Tax
+                    <!-- Right Column (~46% -> 5/12 cols on desktop): Interactive Flat Spreadsheet Window -->
+                    <div class="lg:col-span-5">
+                        <div class="border border-ink bg-paper rounded-sm">
+                            
+                            <!-- Spreadsheet Window Top Bar -->
+                            <div class="flex items-center justify-between px-3.5 py-2.5 bg-surface border-b border-ink">
+                                <span class="font-mono text-xs font-medium text-ink truncate">
+                                    ChatGPT Prompts.xlsx &mdash; Preview
                                 </span>
-                                <span class="text-xs font-semibold text-slate-400">Active &bull; 01</span>
-                            </div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center shrink-0" aria-hidden="true">
-                                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="4.5" y="4.5" width="27" height="27" rx="6" stroke="#059669" stroke-width="1.6" stroke-opacity="0.35"/>
-                                        <path d="M10.5 11.5V24.5M10.5 18L16.2 11.5M12.7 15.8L16.7 24.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M25.5 14.2C24.6 12.6 23.1 11.7 21.4 11.7C18.8 11.7 17.2 13.9 17.2 18C17.2 22.1 18.8 24.3 21.5 24.3C23.8 24.3 25.5 22.8 25.5 20.4V18.5H21.8" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">KG Association</h3>
-                            </div>
-                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Provides financial and tax-related services, compliance support, and advisory for individuals and businesses.</p>
-                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-8 border-t border-slate-100 pt-5">
-                                <li class="flex items-center gap-2.5">
-                                    <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Tax filing, GST &amp; regulatory compliance</span>
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Personal &amp; business financial planning</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="https://walink.me/j476fe" target="_blank" rel="noopener noreferrer" class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-mint-600 text-white font-semibold text-sm transition-colors shadow-xs">
-                            <span>Enquire Now</span>
-                            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                        </a>
-                    </article>
-
-                    <!-- PromptShelff -->
-                    <article data-category="digital" class="product-card rounded-2xl bg-white border border-mint-100 p-7 sm:p-8 flex flex-col justify-between shadow-card hover:border-mint-600 hover:shadow-lg hover:shadow-emerald-900/5 transition-all duration-300">
-                        <div>
-                            <div class="flex items-center justify-between gap-3 mb-6">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mint-50 text-mint-700 border border-mint-200">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-mint-600"></span>
-                                    AI &amp; Productivity
+                                <span class="font-mono text-[11px] text-muted">
+                                    80 sheets
                                 </span>
-                                <span class="text-xs font-semibold text-mint-700">Live &bull; 02</span>
                             </div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center shrink-0" aria-hidden="true">
-                                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="6" y="7" width="10" height="9" rx="2.5" stroke="#0F172A" stroke-width="2"/>
-                                        <rect x="20" y="7" width="10" height="9" rx="2.5" stroke="#059669" stroke-width="2"/>
-                                        <rect x="6" y="20" width="10" height="9" rx="2.5" stroke="#059669" stroke-width="2"/>
-                                        <path d="M25 19.5V29.5M20 24.5H30" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-                                        <circle cx="25" cy="24.5" r="2" fill="#059669"/>
-                                    </svg>
-                                </div>
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">PromptShelff</h3>
-                            </div>
-                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">Curated ChatGPT prompt pack designed to boost daily productivity, content creation, and workflow automation.</p>
-                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-8 border-t border-slate-100 pt-5">
-                                <li class="flex items-center gap-2.5">
-                                    <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Structured, plug-and-play AI prompts</span>
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Instant digital access via web app</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="https://promptshelff.netlify.app/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-semibold text-sm transition-colors shadow-mint">
-                            <span>Explore PromptShelff</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                        </a>
-                    </article>
 
-                    <!-- 1LakhGoals -->
-                    <article data-category="productivity" class="product-card rounded-2xl bg-white border border-mint-100 p-7 sm:p-8 flex flex-col justify-between shadow-card hover:border-mint-600 hover:shadow-lg hover:shadow-emerald-900/5 transition-all duration-300 md:col-span-2 lg:col-span-1">
-                        <div>
-                            <div class="flex items-center justify-between gap-3 mb-6">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mint-50 text-mint-700 border border-mint-200">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-mint-600"></span>
-                                    Goal Tracking
-                                </span>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300">Coming Soon</span>
+                            <!-- Spreadsheet Column Header -->
+                            <div class="grid grid-cols-12 border-b border-rule bg-surface/60 font-mono text-[11px] text-muted">
+                                <div class="col-span-1 py-1.5 text-center border-r border-rule">#</div>
+                                <div class="col-span-9 py-1.5 px-3 border-r border-rule">A &middot; Prompt Entry</div>
+                                <div class="col-span-2 py-1.5 text-center">Action</div>
                             </div>
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-12 h-12 rounded-xl bg-mint-50 border border-mint-200 text-mint-600 flex items-center justify-center shrink-0" aria-hidden="true">
-                                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="18" cy="18" r="11.5" stroke="#0F172A" stroke-width="2"/>
-                                        <circle cx="18" cy="18" r="6.5" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 2"/>
-                                        <path d="M14.5 18.2L17 20.7L22 15.5" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                                <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">1LakhGoals</h3>
+
+                            <!-- 4 Visible Spreadsheet Rows -->
+                            <div id="preview-rows" class="divide-y divide-rule">
+                                <!-- Populated via JavaScript -->
                             </div>
-                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">List your goals and organize your personal, career, and financial milestones in one distraction-free workspace.</p>
-                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 mb-8 border-t border-slate-100 pt-5">
-                                <li class="flex items-center gap-2.5">
-                                    <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Simple milestone &amp; goal list tracker</span>
-                                </li>
-                                <li class="flex items-center gap-2.5">
-                                    <svg class="w-4 h-4 text-mint-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                    <span>Currently in active development</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <button type="button" onclick="selectServiceAndScroll('1LakhGoals - Early Access / Notify Me')" class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-mint-50 hover:bg-mint-100 text-mint-700 border border-mint-200 font-semibold text-sm transition-all cursor-pointer">
-                            <svg class="w-4 h-4 text-mint-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-                            <span>Coming Soon &mdash; Notify Me</span>
-                        </button>
-                    </article>
-                </div>
-            </div>
-        </section>
 
-        <!-- CONTACT US -->
-        <section id="contact" class="scroll-mt-20 py-20 lg:py-28 bg-slate-50 relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                    <div class="lg:col-span-5 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-50 border border-mint-200 text-mint-700 text-xs font-bold uppercase tracking-wider">Contact Us</div>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">Let’s build or simplify something together.</h2>
-                        <p class="text-slate-600 text-base leading-relaxed">Have a website idea, need clean graphics, want to explore our digital products, or looking for tax and financial guidance? Reach out directly via email or send an enquiry.</p>
-
-                        <div class="bg-slate-900 rounded-2xl p-6 sm:p-7 text-white shadow-card border border-slate-800">
-                            <div class="text-xs font-semibold uppercase tracking-wider text-mint-400 mb-2">Official Email</div>
-                            <div class="flex items-center justify-between gap-2 bg-slate-850 border border-slate-700/80 rounded-xl p-3.5 mb-5">
-                                <span id="official-email" class="font-display font-bold text-sm sm:text-lg text-white truncate select-all">work@mindmint.co.in</span>
-                                <button type="button" onclick="copyEmailAddress()" class="shrink-0 min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-mint-600 hover:bg-mint-500 text-white text-xs font-semibold transition-colors cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                                    <span id="copy-btn-text">Copy</span>
+                            <!-- Bottom Interactive Sheet Tabs -->
+                            <div class="border-t border-ink bg-surface px-2 pt-2 flex flex-wrap gap-1" role="tablist" aria-label="Sample workbook sheets">
+                                <button type="button" data-sheet="Copywriting" class="sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-paper text-accent border-ink font-medium -mb-px">
+                                    Copywriting
+                                </button>
+                                <button type="button" data-sheet="Facebook Ads" class="sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-surface text-muted border-rule hover:text-ink">
+                                    Facebook Ads
+                                </button>
+                                <button type="button" data-sheet="Landing Page" class="sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-surface text-muted border-rule hover:text-ink">
+                                    Landing Page
+                                </button>
+                                <button type="button" data-sheet="Digital Product" class="sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-surface text-muted border-rule hover:text-ink">
+                                    Digital Product
+                                </button>
+                                <button type="button" data-sheet="Favorite Prompts" class="sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-surface text-muted border-rule hover:text-ink">
+                                    Favorite Prompts
                                 </button>
                             </div>
-                            <a href="mailto:work@mindmint.co.in?subject=Enquiry%20from%20mindmint.co.in" class="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-mint-50 text-slate-900 font-semibold text-sm transition-colors">
-                                <svg class="w-4 h-4 text-mint-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                <span>Open Default Mail App</span>
-                            </a>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                            <div class="bg-white rounded-2xl p-4 border border-slate-200/90">
-                                <div class="font-display font-bold text-slate-900 text-sm">Fast Turnaround</div>
-                                <p class="text-xs text-slate-500 mt-1">Clear communication &amp; timely delivery on every project.</p>
-                            </div>
-                            <div class="bg-white rounded-2xl p-4 border border-slate-200/90">
-                                <div class="font-display font-bold text-slate-900 text-sm">All-in-One Hub</div>
-                                <p class="text-xs text-slate-500 mt-1">Tech, design &amp; tax compliance managed seamlessly.</p>
-                            </div>
-                        </div>
+                        <p class="mt-2.5 font-mono text-[11px] text-muted">
+                            Click any sheet tab above to inspect real rows from the workbook.
+                        </p>
                     </div>
 
-                    <div class="lg:col-span-7">
-                        <div class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200/90 shadow-card">
-                            <h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Send an Enquiry</h3>
-                            <p class="text-sm text-slate-500 mb-7">Fill in the details below and we will get back to you promptly.</p>
-                            <form id="enquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">Your Name *</label>
-                                        <input type="text" id="sender-name" name="name" required placeholder="e.g. Aarav Sharma" class="w-full min-h-[46px] px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:border-mint-600 focus:ring-2 focus:ring-mint-600/20 outline-none transition-all">
-                                    </div>
-                                    <div>
-                                        <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">Your Email *</label>
-                                        <input type="email" id="sender-email" name="email" required placeholder="you@example.com" class="w-full min-h-[46px] px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:border-mint-600 focus:ring-2 focus:ring-mint-600/20 outline-none transition-all">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label for="service-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">Service or Product of Interest</label>
-                                    <select id="service-select" name="service" class="w-full min-h-[46px] px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:border-mint-600 focus:ring-2 focus:ring-mint-600/20 outline-none transition-all">
-                                        <option value="Web Design & Development">Web Design &amp; Development (Landing / Portfolio / Business Site)</option>
-                                        <option value="Graphic Design">Simple Graphic Design (Branding / Social Media)</option>
-                                        <option value="KG Association - Finance & Tax">KG Association (Finance &amp; Tax Services)</option>
-                                        <option value="PromptShelff">PromptShelff (ChatGPT Prompt Pack)</option>
-                                        <option value="1LakhGoals - Early Access / Notify Me">1LakhGoals (Early Access / Updates)</option>
-                                        <option value="Other Enquiry">Other Enquiry</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">Project Details / Message *</label>
-                                    <textarea id="sender-message" name="message" rows="4" required placeholder="Tell us a little about what you need..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:border-mint-600 focus:ring-2 focus:ring-mint-600/20 outline-none transition-all resize-y"></textarea>
-                                </div>
-                                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                    <button type="submit" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-semibold text-sm shadow-mint transition-all cursor-pointer">
-                                        <span>Compose &amp; Send Message</span>
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                                    </button>
-                                    <span class="text-xs text-slate-500 text-center sm:text-right">Direct delivery to <strong class="text-slate-800">work@mindmint.co.in</strong></span>
-                                </div>
-                            </form>
-
-                            <div id="form-confirmation" class="hidden mt-6 p-5 rounded-2xl bg-mint-50 border border-mint-200 text-mint-900">
-                                <div class="flex items-start gap-3">
-                                    <svg class="w-6 h-6 text-mint-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                    <div>
-                                        <h4 class="font-display font-bold text-base text-slate-900">Enquiry Prepared for work@mindmint.co.in!</h4>
-                                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Your email client has been triggered with your formatted enquiry. You can also copy the email address directly on the left if needed.</p>
-                                        <button type="button" onclick="resetEnquiryForm()" class="mt-3 text-xs font-semibold text-mint-700 underline hover:text-mint-900 cursor-pointer">Send another message</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
+
+        <!-- Full-Width 1px Divider -->
+        <hr class="border-t border-rule">
+
+        <!-- ==================== 3. EDITORIAL OVERVIEW + SPECIFICATION LEDGER ==================== -->
+        <section id="workbook" class="py-14 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                    
+                    <!-- Left Column: Editorial Prose -->
+                    <div class="lg:col-span-6">
+                        <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
+                            01 &middot; Overview
+                        </p>
+                        <h2 class="display-h2 text-ink font-normal mb-6">
+                            What the workbook is, and how to use it.
+                        </h2>
+                        <div class="space-y-4 text-base text-muted">
+                            <p>
+                                The ChatGPT Prompt Pack is a multi-sheet Excel workbook built so you do not have to stare at a blank chat window when drafting ads, emails, landing pages, or spreadsheet formulas. Every topic sits in its own tab, linked from a central DashBoard sheet, making it straightforward to search with Ctrl+F or filter by subject.
+                            </p>
+                            <p>
+                                These prompts are structured starting points, not finished copy. To get useful output from ChatGPT or another AI tool, you will still replace bracketed placeholders with your own product details, audience context, tone, and constraints.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Flat 1px-Bordered Key-Value Specification Ledger -->
+                    <div class="lg:col-span-6">
+                        <div class="border-t border-ink">
+                            <dl class="divide-y divide-rule border-b border-ink text-sm">
+                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">File format</dt>
+                                    <dd class="sm:col-span-8 text-ink font-medium">Multi-sheet Excel workbook (.xlsx)</dd>
+                                </div>
+                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Total sheets</dt>
+                                    <dd class="sm:col-span-8 text-ink font-medium">80 (1 DashBoard index + 79 topic sheets)</dd>
+                                </div>
+                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Entries</dt>
+                                    <dd class="sm:col-span-8 text-ink font-medium">32,680 total rows (29,375 unique entries)</dd>
+                                </div>
+                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Software needed</dt>
+                                    <dd class="sm:col-span-8 text-ink">Microsoft Excel, Google Sheets, Apple Numbers, or LibreOffice</dd>
+                                </div>
+                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">License</dt>
+                                    <dd class="sm:col-span-8 text-ink">Personal use only (no resell rights or free giveaways)</dd>
+                                </div>
+                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Price</dt>
+                                    <dd class="sm:col-span-8 text-accent font-mono font-medium">&#8377;99 one-time payment</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Width 1px Divider -->
+        <hr class="border-t border-rule">
+
+        <!-- ==================== 4. INTERACTIVE SHEET DIRECTORY ==================== -->
+        <section id="sheets" class="py-14 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
+                            02 &middot; Workbook Index
+                        </p>
+                        <h2 class="display-h2 text-ink font-normal mb-2">
+                            Inside the workbook
+                        </h2>
+                        <p class="text-sm sm:text-base text-muted max-w-xl">
+                            Browse the major topic tabs included in the .xlsx file. Filter by area or search by sheet name.
+                        </p>
+                    </div>
+                    <div id="sheet-count-readout" class="font-mono text-xs text-muted">
+                        Showing 52 sheets
+                    </div>
+                </div>
+
+                <!-- Flat Filter Bar + Search Input -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-ink">
+                    <div id="directory-filters" class="flex flex-wrap gap-1.5">
+                        <button type="button" data-cat="All" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-accent bg-accent text-white transition-colors">
+                            All
+                        </button>
+                        <button type="button" data-cat="Marketing & Ads" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
+                            Marketing &amp; Ads
+                        </button>
+                        <button type="button" data-cat="Sales & Funnels" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
+                            Sales &amp; Funnels
+                        </button>
+                        <button type="button" data-cat="Social Media" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
+                            Social Media
+                        </button>
+                        <button type="button" data-cat="Business & SaaS" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
+                            Business &amp; SaaS
+                        </button>
+                        <button type="button" data-cat="Career & Productivity" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
+                            Career &amp; Productivity
+                        </button>
+                    </div>
+
+                    <div class="w-full lg:w-72">
+                        <label for="sheet-search" class="sr-only">Search workbook sheets</label>
+                        <input id="sheet-search" type="text" placeholder="Filter sheets by name..." class="w-full px-3 py-2 text-sm bg-paper border border-rule focus:border-ink rounded-sm text-ink placeholder:text-muted">
+                    </div>
+                </div>
+
+                <!-- Dense Multi-Column Hairline-Bordered Index List -->
+                <div id="sheet-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-l border-rule">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+                <p id="sheet-empty-state" class="hidden py-10 text-center font-mono text-xs text-muted border-b border-rule">
+                    No matching sheets found. Clear the search field to view all tabs.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Full-Width 1px Divider -->
+        <hr class="border-t border-rule">
+
+        <!-- ==================== 5. FIT COMPARISON TABLE ==================== -->
+        <section class="py-14 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
+                    03 &middot; Practical Fit
+                </p>
+                <h2 class="display-h2 text-ink font-normal mb-8">
+                    Decide if this workbook fits your workflow.
+                </h2>
+
+                <!-- 2-Column Hairline Comparison Table -->
+                <div class="border-t border-b border-ink grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule">
+                    
+                    <!-- Left: Who this fits -->
+                    <div class="py-6 md:pr-8">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-medium pb-4 border-b border-rule">
+                            Who this fits
+                        </h3>
+                        <ul class="divide-y divide-rule text-sm text-ink">
+                            <li class="py-4">
+                                Freelancers, marketers, and business operators who want a searchable reference of topic-organized prompts in one file.
+                            </li>
+                            <li class="py-4">
+                                People comfortable opening an .xlsx file in Microsoft Excel or Google Sheets and searching across topic tabs.
+                            </li>
+                            <li class="py-4">
+                                Writers and operators who treat prompts as drafts and are willing to plug in their own product details, audience, and tone.
+                            </li>
+                            <li class="py-4">
+                                Buyers looking for a low-cost, one-time reference workbook without a recurring monthly subscription.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right: Who should skip it -->
+                    <div class="py-6 md:pl-8">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-muted font-medium pb-4 border-b border-rule">
+                            Who should skip it
+                        </h3>
+                        <ul class="divide-y divide-rule text-sm text-muted">
+                            <li class="py-4">
+                                Anyone expecting copy-paste prompts to produce finished campaigns or guaranteed revenue without editing or testing.
+                            </li>
+                            <li class="py-4">
+                                People looking for a video course, live coaching, or a custom software app rather than a spreadsheet workbook.
+                            </li>
+                            <li class="py-4">
+                                Sellers looking for PLR, resale, or free giveaway rights&mdash;this license is strictly for personal use only, with no resell rights or free giveaways allowed.
+                            </li>
+                            <li class="py-4">
+                                Anyone who does not use spreadsheet software or prefers not to maintain a separate ChatGPT or AI account.
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. PRICING & DIRECT CHECKOUT ==================== -->
+        <section id="pricing" class="bg-surface border-t border-b border-ink py-14 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                    
+                    <!-- Left Column: Price & Direct Checkout CTA -->
+                    <div class="lg:col-span-6">
+                        <p class="font-mono text-xs uppercase tracking-wider text-accent mb-3">
+                            ONE-TIME PURCHASE
+                        </p>
+                        <div class="display-price text-ink mb-4">
+                            &#8377;99
+                        </div>
+                        <p class="text-base text-muted mb-8 max-w-md">
+                            Pay once through SuperProfile. No subscription.
+                        </p>
+                        <button type="button" class="open-checkout-modal inline-flex items-center justify-center px-7 py-4 text-base font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
+                            Buy ChatGPT Prompt Pack &mdash; &#8377;99
+                        </button>
+                    </div>
+
+                    <!-- Right Column: Practical Purchase Notes -->
+                    <div class="lg:col-span-6 lg:border-l lg:border-rule lg:pl-12">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-4">
+                            Before you buy
+                        </h3>
+                        <ul class="space-y-3.5 text-sm text-ink">
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
+                                <span>Digital .xlsx file delivered via SuperProfile. Download and save a local backup copy immediately after purchase.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
+                                <span>Requires spreadsheet software such as Microsoft Excel, Google Sheets, Apple Numbers, or LibreOffice.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
+                                <span>Requires your own separate ChatGPT or AI service account; AI tools are not included.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
+                                <span>Licensed strictly for personal use only. No resell rights, free giveaways, redistribution, or sublicensing are allowed.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
+                                <span>Questions before or after purchase? Email <a href="mailto:Work@mindmint.co.in" class="underline decoration-ink underline-offset-4 hover:text-accent">Work@mindmint.co.in</a>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. FREQUENTLY ASKED QUESTIONS ==================== -->
+        <section class="py-14 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-4xl mx-auto">
+                <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
+                    04 &middot; Questions
+                </p>
+                <h2 class="display-h2 text-ink font-normal mb-8">
+                    Frequently asked questions
+                </h2>
+
+                <!-- Flat Accordion with 1px Horizontal Rules -->
+                <div class="border-t border-ink divide-y divide-rule border-b border-ink">
+                    
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                What software do I need to open the workbook?
+                            </span>
+                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                        </button>
+                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
+                            Any standard spreadsheet application that opens .xlsx files, including Microsoft Excel, Google Sheets (free), Apple Numbers, or LibreOffice Calc.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                Do I need to edit the prompts before using them?
+                            </span>
+                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                        </button>
+                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
+                            Yes. Prompts are structured starting points. Many include bracketed fields like [product], [company], or [audience], and you should adjust the details and instructions to match your specific context.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                How is payment and file delivery handled?
+                            </span>
+                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                        </button>
+                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
+                            Payment and delivery are handled through the linked SuperProfile checkout page. Check the delivery method and access details displayed on the checkout platform at the time of purchase.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                Can I resell or redistribute this workbook?
+                            </span>
+                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                        </button>
+                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
+                            No. This workbook is strictly for personal use only. Purchase does not grant resell rights, free giveaway permissions, sharing, redistribution, or sublicensing rights.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                How do I contact MindMint if I have a question?
+                            </span>
+                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                        </button>
+                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
+                            Send an email to <a href="mailto:Work@mindmint.co.in" class="text-ink underline underline-offset-4 hover:text-accent">Work@mindmint.co.in</a> with your order details or question.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-slate-850 border border-slate-700/80 flex items-center justify-center shrink-0">
-                        <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M10 6H7C6.44772 6 6 6.44772 6 7V10" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.7"/>
-                            <path d="M26 30H29C29.5523 30 30 29.5523 30 29V26" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.7"/>
-                            <path d="M9.5 25.5V12.5L18 19.5L26.5 12.5V25.5" stroke="#10B981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="26.5" cy="9.5" r="2.2" fill="#34D399"/>
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="border-t border-rule bg-paper py-12 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-rule">
+                
+                <!-- Left: Flat Logo + Contact Email -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                    <a href="#" class="inline-flex items-center gap-2.5" aria-label="mindmint.co.in">
+                        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="0.5" y="0.5" width="19" height="19" stroke="#111111" stroke-width="1"/>
+                            <rect x="3" y="3" width="6" height="6" fill="#14452F"/>
+                            <rect x="11" y="3" width="6" height="6" fill="#111111"/>
+                            <rect x="3" y="11" width="6" height="6" fill="#111111"/>
+                            <rect x="11" y="11" width="6" height="6" stroke="#14452F" stroke-width="1"/>
                         </svg>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-lg text-white">mind<span class="text-mint-400">mint</span><span class="text-slate-400 font-medium">.co.in</span></span>
-                        <p class="text-xs text-slate-400">Web &bull; Design &bull; Digital Products &bull; Finance &amp; Tax</p>
-                    </div>
+                        <span class="font-mono text-sm font-medium tracking-tight text-ink">
+                            <span class="text-accent">m</span>ind<span class="text-accent">m</span>int<span class="text-muted">.co.in</span>
+                        </span>
+                    </a>
+                    <span class="font-mono text-xs text-muted">
+                        Contact: <a href="mailto:Work@mindmint.co.in" class="text-ink underline underline-offset-4 hover:text-accent">Work@mindmint.co.in</a>
+                    </span>
                 </div>
-                <div class="flex flex-wrap items-center gap-6 text-sm">
-                    <a href="#home" class="hover:text-mint-400 transition-colors">Home</a>
-                    <a href="#products" class="hover:text-mint-400 transition-colors">Our Products</a>
-                    <a href="https://promptshelff.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-mint-400 transition-colors">PromptShelff</a>
-                    <a href="#contact" class="hover:text-mint-400 transition-colors">Contact Us</a>
-                </div>
+
+                <!-- Right: Navigation Links -->
+                <nav class="flex flex-wrap items-center gap-6 text-sm text-muted">
+                    <a href="#workbook" class="hover:text-ink transition-colors">Workbook</a>
+                    <a href="#sheets" class="hover:text-ink transition-colors">Sheets</a>
+                    <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
+                    <button type="button" class="open-terms-modal hover:text-ink transition-colors">Terms</button>
+                    <button type="button" class="open-checkout-modal text-accent font-medium hover:text-accentHover transition-colors">Checkout</button>
+                </nav>
             </div>
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-                <p>&copy; 2026 mindmint.co.in. All rights reserved.</p>
-                <a href="mailto:work@mindmint.co.in" class="text-mint-400 hover:text-mint-300 font-medium">work@mindmint.co.in</a>
-            </div>
+
+            <!-- Bottom Fine Print -->
+            <p class="pt-6 font-mono text-xs text-muted">
+                MindMint (mindmint.co.in). Not affiliated with or endorsed by OpenAI or any spreadsheet or AI service provider.
+            </p>
         </div>
     </footer>
 
+    <!-- ==================== TERMS & CONDITIONS CHECKOUT MODAL ==================== -->
+    <div id="terms-checkout-modal" class="hidden fixed inset-0 z-50 bg-ink/70 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+        <div class="w-full max-w-2xl max-h-[90vh] bg-paper border border-ink rounded-sm flex flex-col">
+            
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 bg-surface border-b border-ink">
+                <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wider text-accent mb-1">
+                        Review before purchase
+                    </p>
+                    <h2 id="terms-modal-title" class="font-serif text-2xl sm:text-3xl text-ink leading-tight">
+                        Product Terms &amp; Conditions
+                    </h2>
+                    <p class="font-mono text-[11px] text-muted mt-1">
+                        Last updated: December 27, 2026
+                    </p>
+                </div>
+                <button id="close-terms-modal" type="button" class="p-2 border border-rule bg-paper text-ink hover:border-ink rounded-sm font-mono text-sm leading-none" aria-label="Close terms and conditions">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Scrollable Terms Content -->
+            <div class="overflow-y-auto px-5 sm:px-6 py-5 space-y-5 text-sm">
+                <p class="text-muted">
+                    These general product terms explain what to expect when you purchase the ChatGPT Prompt Pack. They are not legal advice and do not guarantee particular rights in any jurisdiction.
+                </p>
+
+                <div class="space-y-4 border-t border-rule pt-4">
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            1. The product
+                        </h3>
+                        <p class="text-muted">
+                            The product is a multi-sheet Excel workbook containing ChatGPT prompt examples and topic-organized prompt collections. It is a digital product. Any listed prompt totals are approximate; due to periodic updates, cleanup, formatting changes, or deduplication, you may receive fewer prompts than originally listed.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            2. Price and payment
+                        </h3>
+                        <p class="text-muted">
+                            The listed price is &#8377;99 as a one-time purchase. Payment is handled through the linked checkout platform. Its checkout terms may also apply.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            3. Delivery, access, and local backup
+                        </h3>
+                        <p class="text-muted">
+                            Refer to the checkout platform for delivery method and access details shown at purchase. No particular method or timeline is promised here. Please download and save a local backup copy of the file immediately after purchase, as cloud-hosted files or access links may be modified or permanently removed at any time without prior notice.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            4. License &amp; personal use only
+                        </h3>
+                        <p class="text-muted">
+                            This workbook is licensed strictly for your own personal use. You may use and adapt the prompts for yourself, understanding that they are starting points and may need editing for your goals, details, and context. No resell rights, free giveaways, sharing, public posting, redistribution, or sublicensing are allowed under any circumstances.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            5. Compatibility, AI outputs, and no fixed results
+                        </h3>
+                        <p class="text-muted">
+                            You need suitable spreadsheet software to open the workbook. This product does not produce fixed, uniform, or guaranteed results. AI tools, models, and outputs vary; results depend on the tool, model version, context, edits, and instructions provided. Prompts may require edits, and no particular personal, business, or financial outcome is guaranteed.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            6. Third-party services
+                        </h3>
+                        <p class="text-muted">
+                            ChatGPT, spreadsheet apps, and other AI services belong to their respective owners. They may require separate accounts or paid plans. This product is not affiliated with or endorsed by OpenAI or any spreadsheet or AI service provider.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            7. Refunds and cancellations
+                        </h3>
+                        <p class="text-muted">
+                            Review the refund or cancellation policy displayed by the checkout platform or seller at purchase. These terms do not create a separate refund policy.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium mb-1">
+                            8. Changes to these terms
+                        </h3>
+                        <p class="text-muted">
+                            These terms may be updated. The date above indicates when this version was last updated.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer: Agreement Checkbox + Gated Purchase Button -->
+            <div class="px-5 sm:px-6 py-4 bg-surface border-t border-ink space-y-4">
+                <label for="terms-agree-checkbox" class="flex items-start gap-3 cursor-pointer select-none">
+                    <input id="terms-agree-checkbox" type="checkbox" class="mt-1 h-4 w-4 accent-[#14452F] border border-ink rounded-sm cursor-pointer flex-shrink-0">
+                    <span class="text-sm text-ink leading-snug">
+                        I have read and agree to all Terms and Conditions.
+                    </span>
+                </label>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="font-mono text-xs text-muted">
+                        Tick the box above to unlock checkout.
+                    </span>
+                    <button id="modal-purchase-btn" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-sm border transition-colors bg-paper text-muted border-rule opacity-60 cursor-not-allowed">
+                        Purchase Now &mdash; &#8377;99
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE SCRIPT ==================== -->
     <script>
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIconOpen = document.getElementById('menu-icon-open');
-        const menuIconClose = document.getElementById('menu-icon-close');
+        (function () {
+            'use strict';
 
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            if (isHidden) {
-                mobileMenu.classList.remove('hidden');
-                mobileMenuBtn.setAttribute('aria-expanded', 'true');
-                menuIconOpen.classList.add('hidden');
-                menuIconClose.classList.remove('hidden');
-            } else {
-                closeMobileMenu();
+            // 1. Mobile Navigation Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+                });
+
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileBtn.setAttribute('aria-expanded', 'false');
+                    });
+                });
             }
-        });
 
-        function closeMobileMenu() {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            menuIconOpen.classList.remove('hidden');
-            menuIconClose.classList.add('hidden');
-        }
+            // 2. Hero Interactive Spreadsheet Preview
+            const previewData = {
+                'Copywriting': [
+                    'What is the purpose of a copywriting strategy, and why is it important for businesses to have one?',
+                    'What are the key components of a copywriting strategy, and how do they work together to create effective copy?',
+                    'How can I identify the primary objections of my target audience before writing a sales page?',
+                    'Rewrite this headline to be clearer and more specific for [target audience] without adding hype.'
+                ],
+                'Facebook Ads': [
+                    'How do I create a Facebook ad?',
+                    'What are the different types of Facebook ads?',
+                    'How do I target specific demographics with my Facebook ad?',
+                    'Write three short primary text variations for a Facebook ad promoting [product] to [audience].'
+                ],
+                'Landing Page': [
+                    'What is the main goal of this landing page and how will it help to achieve the overall goals of the campaign?',
+                    'Who is the target audience for this landing page and what are their pain points and needs?',
+                    'What key information should appear above the fold so a first-time visitor understands the offer immediately?',
+                    'Draft five plainspoken FAQ entries addressing common buyer hesitations for [product].'
+                ],
+                'Digital Product': [
+                    'Outline a practical structure for a digital workbook aimed at helping [audience] solve [specific problem].',
+                    'List ten common questions buyers ask before purchasing a downloadable template or spreadsheet.',
+                    'Write a clear product specification summary listing format, contents, and software requirements for [product].',
+                    'Suggest three ways to organize a multi-topic digital resource so buyers can find what they need quickly.'
+                ],
+                'Favorite Prompts': [
+                    'Write a minute-long script for an advertisement about [product or service or company]',
+                    'Write a product description for my [product or service or company]',
+                    'Suggest inexpensive ways I can promote my [company] with/without using [Media channel]',
+                    'Summarize the following notes into a structured action list with owners and deadlines: [paste notes]'
+                ]
+            };
 
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto flex items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0';
-            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-mint-400 shrink-0"></span><span>${message}</span>`;
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
+            const previewRowsContainer = document.getElementById('preview-rows');
+            const sheetTabButtons = document.querySelectorAll('.sheet-tab-btn');
 
-        function copyEmailAddress() {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = 'work@mindmint.co.in';
-            tempInput.setAttribute('readonly', '');
-            tempInput.style.position = 'absolute';
-            tempInput.style.left = '-9999px';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                const btnText = document.getElementById('copy-btn-text');
-                btnText.textContent = 'Copied!';
-                showToast('Copied work@mindmint.co.in to clipboard');
-                setTimeout(() => { btnText.textContent = 'Copy'; }, 2500);
-            } catch (err) {
-                showToast('Email: work@mindmint.co.in');
-            } finally {
-                document.body.removeChild(tempInput);
+            function copyTextSafe(text, buttonEl) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    const originalLabel = buttonEl.textContent;
+                    buttonEl.textContent = 'Copied';
+                    buttonEl.classList.add('bg-accentTint', 'text-accent', 'border-accent');
+                    setTimeout(() => {
+                        buttonEl.textContent = originalLabel;
+                        buttonEl.classList.remove('bg-accentTint', 'text-accent', 'border-accent');
+                    }, 1500);
+                } catch (e) {
+                    buttonEl.textContent = 'Error';
+                }
+                document.body.removeChild(textarea);
             }
-        }
 
-        function filterProducts(category, clickedBtn) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('tab-active');
-                btn.classList.add('tab-inactive');
+            function renderPreviewSheet(sheetName) {
+                const rows = previewData[sheetName] || [];
+                previewRowsContainer.innerHTML = '';
+
+                rows.forEach((promptText, idx) => {
+                    const rowEl = document.createElement('div');
+                    rowEl.className = 'grid grid-cols-12 items-start text-xs hover:bg-surface/50 transition-colors';
+
+                    const numCell = document.createElement('div');
+                    numCell.className = 'col-span-1 py-3 text-center font-mono text-[11px] text-muted border-r border-rule self-stretch';
+                    numCell.textContent = String(idx + 1);
+
+                    const textCell = document.createElement('div');
+                    textCell.className = 'col-span-9 py-3 px-3 font-mono text-[12px] leading-relaxed text-ink border-r border-rule';
+                    textCell.textContent = promptText;
+
+                    const actionCell = document.createElement('div');
+                    actionCell.className = 'col-span-2 py-2.5 px-1.5 flex items-center justify-center';
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'px-2 py-1 font-mono text-[11px] border border-rule bg-paper text-ink hover:border-ink rounded-sm transition-colors';
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.addEventListener('click', () => copyTextSafe(promptText, copyBtn));
+
+                    actionCell.appendChild(copyBtn);
+                    rowEl.appendChild(numCell);
+                    rowEl.appendChild(textCell);
+                    rowEl.appendChild(actionCell);
+                    previewRowsContainer.appendChild(rowEl);
+                });
+            }
+
+            sheetTabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    sheetTabButtons.forEach(b => {
+                        b.className = 'sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-surface text-muted border-rule hover:text-ink';
+                    });
+                    btn.className = 'sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-paper text-accent border-ink font-medium -mb-px';
+                    renderPreviewSheet(btn.dataset.sheet);
+                });
             });
-            clickedBtn.classList.remove('tab-inactive');
-            clickedBtn.classList.add('tab-active');
-            document.querySelectorAll('.product-card').forEach(card => {
-                const cardCat = card.getAttribute('data-category');
-                card.style.display = (category === 'all' || cardCat === category) ? 'flex' : 'none';
-            });
-        }
 
-        function selectServiceAndScroll(serviceValue) {
-            const selectEl = document.getElementById('service-select');
-            if (selectEl) selectEl.value = serviceValue;
-            const contactSection = document.getElementById('contact');
-            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
-            showToast(`Selected: ${serviceValue}`);
-        }
+            renderPreviewSheet('Copywriting');
 
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('sender-name').value.trim();
-            const email = document.getElementById('sender-email').value.trim();
-            const service = document.getElementById('service-select').value;
-            const message = document.getElementById('sender-message').value.trim();
-            const subject = encodeURIComponent(`[mindmint.co.in Enquiry] ${service} — from ${name}`);
-            const body = encodeURIComponent(`Hello mindmint.co.in Team,\n\nName: ${name}\nEmail: ${email}\nService/Product: ${service}\n\nMessage:\n${message}\n`);
-            document.getElementById('form-confirmation').classList.remove('hidden');
-            showToast('Opening email client for work@mindmint.co.in...');
-            window.location.href = `mailto:work@mindmint.co.in?subject=${subject}&body=${body}`;
-        }
+            // 3. Interactive Sheet Directory
+            const sheetsList = [
+                { name: 'E-Commerce', cat: 'Business & SaaS', count: '1,404' },
+                { name: 'Sales Funnel', cat: 'Sales & Funnels', count: '1,069' },
+                { name: 'Social Media for Products', cat: 'Social Media', count: '1,021' },
+                { name: 'Email Marketing 2', cat: 'Marketing & Ads', count: '1,020' },
+                { name: 'Social Media for Services', cat: 'Social Media', count: '1,012' },
+                { name: 'Entrepreneur', cat: 'Business & SaaS', count: '844' },
+                { name: 'Business Essentials', cat: 'Business & SaaS', count: '662' },
+                { name: 'Landing Page', cat: 'Sales & Funnels', count: '616' },
+                { name: '#1 On Google', cat: 'Marketing & Ads', count: '608' },
+                { name: 'Career', cat: 'Career & Productivity', count: '525' },
+                { name: 'Getting Consistent Sales', cat: 'Sales & Funnels', count: '520' },
+                { name: 'Attracting High Ticket Clients', cat: 'Sales & Funnels', count: '519' },
+                { name: 'Resume Writing', cat: 'Career & Productivity', count: '512' },
+                { name: 'Extra Prompts', cat: 'Career & Productivity', count: '2,751' },
+                { name: 'Copywriting', cat: 'Marketing & Ads', count: '' },
+                { name: 'Copywriting extra', cat: 'Marketing & Ads', count: '' },
+                { name: 'Facebook Ads', cat: 'Marketing & Ads', count: '' },
+                { name: 'Google Ads', cat: 'Marketing & Ads', count: '' },
+                { name: 'Google Ads 2', cat: 'Marketing & Ads', count: '' },
+                { name: 'Advertising', cat: 'Marketing & Ads', count: '' },
+                { name: 'Affiliate Marketing', cat: 'Marketing & Ads', count: '' },
+                { name: 'Email Marketing', cat: 'Marketing & Ads', count: '' },
+                { name: 'Organic Traffic', cat: 'Marketing & Ads', count: '' },
+                { name: 'SMM', cat: 'Social Media', count: '' },
+                { name: 'SMMA Owner', cat: 'Business & SaaS', count: '' },
+                { name: 'Linkedin Sales Navigator', cat: 'Sales & Funnels', count: '' },
+                { name: 'B2B', cat: 'Sales & Funnels', count: '' },
+                { name: 'B2C', cat: 'Sales & Funnels', count: '' },
+                { name: 'Overcoming Objections', cat: 'Sales & Funnels', count: '' },
+                { name: 'High Ticket Traffic Conversion', cat: 'Sales & Funnels', count: '' },
+                { name: 'Advanced Cold Calling', cat: 'Sales & Funnels', count: '' },
+                { name: 'Phone Lead Generation', cat: 'Sales & Funnels', count: '' },
+                { name: 'Account Management', cat: 'Business & SaaS', count: '' },
+                { name: 'Digital Product', cat: 'Business & SaaS', count: '' },
+                { name: 'Product Scaling', cat: 'Business & SaaS', count: '' },
+                { name: 'SaaS', cat: 'Business & SaaS', count: '' },
+                { name: 'Etsy', cat: 'Business & SaaS', count: '' },
+                { name: 'Airbnb 101', cat: 'Business & SaaS', count: '' },
+                { name: 'Customer Service', cat: 'Business & SaaS', count: '' },
+                { name: 'Instagram', cat: 'Social Media', count: '' },
+                { name: 'Facebook', cat: 'Social Media', count: '' },
+                { name: 'Linkedin', cat: 'Social Media', count: '' },
+                { name: 'Youtube', cat: 'Social Media', count: '' },
+                { name: 'Advanced Youtube', cat: 'Social Media', count: '' },
+                { name: 'Twitter', cat: 'Social Media', count: '' },
+                { name: 'Pinterest', cat: 'Social Media', count: '' },
+                { name: 'Prompt Engineering', cat: 'Career & Productivity', count: '' },
+                { name: 'Microsoft Excel', cat: 'Career & Productivity', count: '' },
+                { name: 'Google Sheets', cat: 'Career & Productivity', count: '' },
+                { name: 'Time Management', cat: 'Career & Productivity', count: '' },
+                { name: 'Stress Management', cat: 'Career & Productivity', count: '' },
+                { name: 'Learn English', cat: 'Career & Productivity', count: '' }
+            ];
 
-        function resetEnquiryForm() {
-            document.getElementById('enquiry-form').reset();
-            document.getElementById('form-confirmation').classList.add('hidden');
-        }
+            const dirGrid = document.getElementById('sheet-directory-grid');
+            const dirCount = document.getElementById('sheet-count-readout');
+            const dirEmpty = document.getElementById('sheet-empty-state');
+            const dirFilterBtns = document.querySelectorAll('.dir-filter-btn');
+            const searchInput = document.getElementById('sheet-search');
 
-        function switchView(view) {
-            if (view === 'all') {
-                const allBtn = document.querySelector('.filter-btn');
-                if (allBtn) filterProducts('all', allBtn);
+            let activeCategory = 'All';
+            let searchQuery = '';
+
+            function renderDirectory() {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = sheetsList.filter(item => {
+                    const matchesCat = activeCategory === 'All' || item.cat === activeCategory;
+                    const matchesSearch = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+                    return matchesCat && matchesSearch;
+                });
+
+                dirGrid.innerHTML = '';
+                dirCount.textContent = `Showing ${filtered.length} of ${sheetsList.length} listed sheets (79 total in file)`;
+
+                if (filtered.length === 0) {
+                    dirEmpty.classList.remove('hidden');
+                    return;
+                }
+                dirEmpty.classList.add('hidden');
+
+                filtered.forEach(item => {
+                    const cell = document.createElement('div');
+                    cell.className = 'p-4 border-r border-b border-rule flex items-baseline justify-between gap-3 hover:bg-surface/60 transition-colors';
+
+                    const leftWrap = document.createElement('div');
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'text-sm font-medium text-ink';
+                    nameEl.textContent = item.name;
+
+                    const catEl = document.createElement('div');
+                    catEl.className = 'font-mono text-[11px] text-muted mt-0.5';
+                    catEl.textContent = item.cat;
+
+                    leftWrap.appendChild(nameEl);
+                    leftWrap.appendChild(catEl);
+                    cell.appendChild(leftWrap);
+
+                    if (item.count) {
+                        const countEl = document.createElement('span');
+                        countEl.className = 'font-mono text-xs text-accent flex-shrink-0';
+                        countEl.textContent = item.count;
+                        cell.appendChild(countEl);
+                    }
+
+                    dirGrid.appendChild(cell);
+                });
             }
-        }
+
+            dirFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    dirFilterBtns.forEach(b => {
+                        b.className = 'dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors';
+                    });
+                    btn.className = 'dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-accent bg-accent text-white transition-colors';
+                    renderDirectory();
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderDirectory();
+            });
+
+            renderDirectory();
+
+            // 4. Flat FAQ Accordion
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.closest('.faq-item');
+                    const panel = item.querySelector('.faq-panel');
+                    const symbol = item.querySelector('.faq-symbol');
+                    const isOpen = !panel.classList.contains('hidden');
+
+                    document.querySelectorAll('.faq-panel').forEach(p => p.classList.add('hidden'));
+                    document.querySelectorAll('.faq-symbol').forEach(s => s.textContent = '+');
+                    document.querySelectorAll('.faq-trigger').forEach(t => t.setAttribute('aria-expanded', 'false'));
+
+                    if (!isOpen) {
+                        panel.classList.remove('hidden');
+                        symbol.textContent = '−';
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            // 5. Terms & Conditions Checkout Gate Modal
+            const CHECKOUT_URL = 'https://superprofile.bio/vp/chat-gpt-prompt-pack?checkout=true';
+            const termsModal = document.getElementById('terms-checkout-modal');
+            const closeTermsBtn = document.getElementById('close-terms-modal');
+            const agreeCheckbox = document.getElementById('terms-agree-checkbox');
+            const modalPurchaseBtn = document.getElementById('modal-purchase-btn');
+
+            function syncPurchaseButtonState() {
+                if (agreeCheckbox.checked) {
+                    modalPurchaseBtn.disabled = false;
+                    modalPurchaseBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-sm border transition-colors bg-accent hover:bg-accentHover text-white border-accent cursor-pointer';
+                } else {
+                    modalPurchaseBtn.disabled = true;
+                    modalPurchaseBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-sm border transition-colors bg-paper text-muted border-rule opacity-60 cursor-not-allowed';
+                }
+            }
+
+            function openTermsModal() {
+                agreeCheckbox.checked = false;
+                syncPurchaseButtonState();
+                termsModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeTermsModal() {
+                termsModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.open-checkout-modal, .open-terms-modal').forEach(btn => {
+                btn.addEventListener('click', openTermsModal);
+            });
+
+            closeTermsBtn.addEventListener('click', closeTermsModal);
+
+            termsModal.addEventListener('click', (e) => {
+                if (e.target === termsModal) {
+                    closeTermsModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !termsModal.classList.contains('hidden')) {
+                    closeTermsModal();
+                }
+            });
+
+            agreeCheckbox.addEventListener('change', syncPurchaseButtonState);
+
+            modalPurchaseBtn.addEventListener('click', () => {
+                if (!agreeCheckbox.checked) return;
+                window.open(CHECKOUT_URL, '_blank', 'noopener,noreferrer');
+                closeTermsModal();
+            });
+        })();
     </script>
 </body>
 </html>
