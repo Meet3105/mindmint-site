@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ChatGPT Prompt Pack (.xlsx) — mindmint.co.in</title>
+
+    <!-- PASTE META PIXEL CODE HERE -->
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +45,7 @@
     </script>
 
     <style>
-        /* Strict flat surface enforcement: no shadows, no blur */
+        /* Strict flat editorial surface system: no drop shadows, no blur */
         * {
             box-shadow: none !important;
             backdrop-filter: none !important;
@@ -57,26 +61,26 @@
 
         .display-h1 {
             font-family: 'Instrument Serif', Georgia, serif;
-            font-size: clamp(2.75rem, 5vw, 4.5rem);
-            line-height: 1.05;
+            font-size: clamp(2.75rem, 4.8vw, 4.35rem);
+            line-height: 1.04;
             letter-spacing: -0.03em;
         }
 
         .display-h2 {
             font-family: 'Instrument Serif', Georgia, serif;
-            font-size: clamp(2rem, 3.5vw, 3rem);
-            line-height: 1.1;
+            font-size: clamp(2rem, 3.2vw, 2.85rem);
+            line-height: 1.08;
             letter-spacing: -0.03em;
         }
 
         .display-price {
             font-family: 'Instrument Serif', Georgia, serif;
             font-size: clamp(3.75rem, 6vw, 5.25rem);
-            line-height: 1;
+            line-height: 0.98;
             letter-spacing: -0.03em;
         }
 
-        /* Crisp focus ring */
+        /* Accessible focus ring */
         a:focus-visible,
         button:focus-visible,
         input:focus-visible {
@@ -85,14 +89,14 @@
         }
     </style>
 </head>
-<body class="bg-paper text-ink antialiased overflow-x-hidden selection:bg-accentTint selection:text-accent">
+<body class="bg-paper text-ink antialiased overflow-x-hidden selection:bg-accentTint selection:text-accent pb-20 md:pb-0">
 
-    <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
-    <header class="sticky top-0 z-50 bg-paper border-b border-rule">
+    <!-- ==================== 1. STICKY TOP HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-paper border-b border-rule">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="flex items-center justify-between h-16">
                 
-                <!-- Flat Custom Typographic + SVG Logo for mindmint.co.in -->
+                <!-- Custom Flat Geometric + Typographic Logo -->
                 <a href="#" class="inline-flex items-center gap-2.5 group" aria-label="mindmint.co.in Home">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect x="0.5" y="0.5" width="19" height="19" stroke="#111111" stroke-width="1"/>
@@ -106,16 +110,19 @@
                     </span>
                 </a>
 
-                <!-- Desktop Navigation & Primary Action -->
-                <div class="hidden md:flex items-center gap-7">
-                    <nav class="flex items-center gap-6 text-sm text-muted">
-                        <a href="#workbook" class="hover:text-ink transition-colors">Workbook</a>
-                        <a href="#sheets" class="hover:text-ink transition-colors">Sheets</a>
-                        <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
-                        <button type="button" class="open-terms-modal hover:text-ink transition-colors">Terms</button>
-                    </nav>
-                    <span class="h-4 w-px bg-rule" aria-hidden="true"></span>
-                    <a href="mailto:Work@mindmint.co.in" class="font-mono text-xs text-muted hover:text-ink transition-colors">
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm text-muted" aria-label="Primary">
+                    <a href="#how-it-works" class="hover:text-ink transition-colors">How it works</a>
+                    <a href="#workbook" class="hover:text-ink transition-colors">Overview</a>
+                    <a href="#sheets" class="hover:text-ink transition-colors">Sheets</a>
+                    <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
+                    <a href="#faq" class="hover:text-ink transition-colors">FAQ</a>
+                    <button type="button" class="open-terms-modal hover:text-ink transition-colors">Terms</button>
+                </nav>
+
+                <!-- Desktop Support + Buy CTA -->
+                <div class="hidden md:flex items-center gap-5">
+                    <a href="mailto:Work@mindmint.co.in" class="hidden xl:inline-block font-mono text-xs text-muted hover:text-ink transition-colors">
                         Work@mindmint.co.in
                     </a>
                     <button type="button" class="open-checkout-modal inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
@@ -123,9 +130,9 @@
                     </button>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <div class="flex md:hidden items-center gap-3">
-                    <button type="button" class="open-checkout-modal px-3 py-1.5 text-xs font-medium text-white bg-accent hover:bg-accentHover rounded-sm">
+                <!-- Mobile Controls -->
+                <div class="flex md:hidden items-center gap-2.5">
+                    <button type="button" class="open-checkout-modal px-3.5 py-2 text-xs font-medium text-white bg-accent hover:bg-accentHover rounded-sm">
                         Buy &mdash; &#8377;99
                     </button>
                     <button id="mobile-menu-btn" type="button" class="p-2 border border-rule text-ink hover:border-ink rounded-sm" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -137,83 +144,107 @@
             </div>
         </div>
 
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-rule px-5 py-4 space-y-1">
-            <a href="#workbook" class="mobile-link block py-2.5 text-sm text-ink border-b border-rule">Workbook</a>
-            <a href="#sheets" class="mobile-link block py-2.5 text-sm text-ink border-b border-rule">Sheets</a>
-            <a href="#pricing" class="mobile-link block py-2.5 text-sm text-ink border-b border-rule">Pricing</a>
-            <button type="button" class="mobile-link open-terms-modal w-full text-left block py-2.5 text-sm text-ink border-b border-rule">Terms</button>
-            <a href="mailto:Work@mindmint.co.in" class="block pt-3 font-mono text-xs text-muted hover:text-ink">Work@mindmint.co.in</a>
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-b border-rule px-5 py-3">
+            <div class="divide-y divide-rule text-sm">
+                <a href="#how-it-works" class="mobile-link block py-3 text-ink">How it works</a>
+                <a href="#workbook" class="mobile-link block py-3 text-ink">Overview &amp; Specs</a>
+                <a href="#sheets" class="mobile-link block py-3 text-ink">Browse 79 Sheets</a>
+                <a href="#pricing" class="mobile-link block py-3 text-ink">Pricing</a>
+                <a href="#faq" class="mobile-link block py-3 text-ink">FAQ</a>
+                <button type="button" class="mobile-link open-terms-modal w-full text-left block py-3 text-ink">Terms &amp; Conditions</button>
+                <a href="mailto:Work@mindmint.co.in" class="block py-3 font-mono text-xs text-muted">Support: Work@mindmint.co.in</a>
+            </div>
         </div>
     </header>
 
     <main>
 
-        <!-- ==================== 2. ASYMMETRIC 2-COLUMN HERO ==================== -->
-        <section class="py-12 sm:py-16 lg:py-20 px-5 sm:px-8">
+        <!-- ==================== 2. ASYMMETRIC EDITORIAL HERO ==================== -->
+        <section id="hero" class="py-12 sm:py-16 lg:py-24 px-5 sm:px-8">
             <div class="max-w-7xl mx-auto">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                    
-                    <!-- Left Column (~54% -> 7/12 cols on desktop, padded right) -->
-                    <div class="lg:col-span-7 lg:pr-6">
-                        <p class="font-mono text-xs tracking-wider uppercase text-accent mb-5">
-                            CHATGPT PROMPT PACK &middot; .XLSX WORKBOOK
-                        </p>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+                    <!-- Left Column: Direct Headline, Copy, CTA & Structured Spec Strip -->
+                    <div class="lg:col-span-6 xl:col-span-7 lg:pr-4">
+                        <div class="inline-flex items-center gap-2 border border-rule bg-surface px-3 py-1 rounded-sm mb-6">
+                            <span class="w-1.5 h-1.5 bg-accent rounded-full" aria-hidden="true"></span>
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-ink">
+                                ChatGPT Prompt Pack &middot; .xlsx Workbook
+                            </span>
+                        </div>
 
                         <h1 class="display-h1 text-ink font-normal mb-6">
                             29,375 unique prompts in one structured Excel workbook.
                         </h1>
 
-                        <p class="text-base sm:text-lg text-muted max-w-2xl mb-8">
-                            Eighty sheets organized by topic&mdash;from copywriting, Facebook ads, and sales funnels to e-commerce, Excel, and resume writing. Open it in Excel or Google Sheets, pick a tab, copy a prompt, and adapt it to your own work.
+                        <p class="text-base sm:text-lg text-muted max-w-xl mb-8">
+                            Eighty organized sheets covering copywriting, Facebook ads, sales funnels, e-commerce, Excel, and career writing. Open the file in Excel or Google Sheets, pick a tab, copy a prompt, and adapt it to your work.
                         </p>
 
-                        <!-- Primary CTA + Secondary Text Link -->
-                        <div class="flex flex-wrap items-center gap-5 mb-10">
+                        <!-- Primary & Secondary Actions -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-10">
                             <button type="button" class="open-checkout-modal inline-flex items-center justify-center px-6 py-3.5 text-sm sm:text-base font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
                                 Get the workbook &mdash; &#8377;99
                             </button>
-                            <a href="#sheets" class="inline-flex items-center text-sm font-medium text-ink border-b border-ink pb-0.5 hover:text-accent hover:border-accent transition-colors">
-                                Browse all 79 topic sheets &darr;
+                            <a href="#sheets" class="inline-flex items-center justify-center sm:justify-start text-sm font-medium text-ink border-b border-ink pb-0.5 w-fit hover:text-accent hover:border-accent transition-colors">
+                                Inspect the 79 topic sheets &darr;
                             </a>
                         </div>
 
-                        <!-- Crisp Metadata Row with 1px Top Border -->
-                        <div class="border-t border-rule pt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 font-mono text-xs text-muted">
-                            <div>One-time purchase &middot; &#8377;99</div>
-                            <div>79 topic sheets + index</div>
-                            <div>Opens in Excel &amp; Google Sheets</div>
+                        <!-- Structured 3-Cell Key Facts Bar -->
+                        <div class="grid grid-cols-3 border-t border-b border-rule divide-x divide-rule">
+                            <div class="py-4 pr-3">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Price</div>
+                                <div class="font-mono text-sm font-medium text-ink">&#8377;99 once</div>
+                            </div>
+                            <div class="py-4 px-3 sm:px-4">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Structure</div>
+                                <div class="font-mono text-sm font-medium text-ink">79 tabs + index</div>
+                            </div>
+                            <div class="py-4 pl-3 sm:pl-4">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1">Format</div>
+                                <div class="font-mono text-sm font-medium text-ink">Excel / Sheets</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Right Column (~46% -> 5/12 cols on desktop): Interactive Flat Spreadsheet Window -->
-                    <div class="lg:col-span-5">
-                        <div class="border border-ink bg-paper rounded-sm">
+                    <!-- Right Column: Polished Interactive Workbook Preview -->
+                    <div class="lg:col-span-6 xl:col-span-5">
+                        <div class="border border-ink bg-paper rounded-sm overflow-hidden">
                             
-                            <!-- Spreadsheet Window Top Bar -->
-                            <div class="flex items-center justify-between px-3.5 py-2.5 bg-surface border-b border-ink">
-                                <span class="font-mono text-xs font-medium text-ink truncate">
-                                    ChatGPT Prompts.xlsx &mdash; Preview
-                                </span>
-                                <span class="font-mono text-[11px] text-muted">
-                                    80 sheets
+                            <!-- Window Chrome Header -->
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-ink text-paper">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="font-mono text-[11px] px-1.5 py-0.5 bg-accent text-white rounded-sm">XLSX</span>
+                                    <span class="font-mono text-xs truncate">ChatGPT Prompts.xlsx</span>
+                                </div>
+                                <span id="preview-sheet-badge" class="font-mono text-[11px] text-paper/70 flex-shrink-0">
+                                    Sheet: Copywriting
                                 </span>
                             </div>
 
-                            <!-- Spreadsheet Column Header -->
-                            <div class="grid grid-cols-12 border-b border-rule bg-surface/60 font-mono text-[11px] text-muted">
+                            <!-- Formula Bar (fx) showing active row -->
+                            <div class="flex items-center gap-2.5 px-3.5 py-2 bg-surface border-b border-rule font-mono text-[11px]">
+                                <span id="preview-cell-ref" class="px-1.5 py-0.5 bg-paper border border-rule text-ink font-medium">A1</span>
+                                <span class="text-muted italic">fx</span>
+                                <span id="preview-formula-text" class="text-muted truncate">Select a row to inspect or copy</span>
+                            </div>
+
+                            <!-- Spreadsheet Table Header -->
+                            <div class="grid grid-cols-12 border-b border-rule bg-surface/50 font-mono text-[11px] text-muted">
                                 <div class="col-span-1 py-1.5 text-center border-r border-rule">#</div>
                                 <div class="col-span-9 py-1.5 px-3 border-r border-rule">A &middot; Prompt Entry</div>
-                                <div class="col-span-2 py-1.5 text-center">Action</div>
+                                <div class="col-span-2 py-1.5 text-center">Copy</div>
                             </div>
 
-                            <!-- 4 Visible Spreadsheet Rows -->
-                            <div id="preview-rows" class="divide-y divide-rule">
-                                <!-- Populated via JavaScript -->
+                            <!-- Dynamic Rows -->
+                            <div id="preview-rows" class="divide-y divide-rule bg-paper">
+                                <!-- Rendered via JS -->
                             </div>
 
-                            <!-- Bottom Interactive Sheet Tabs -->
-                            <div class="border-t border-ink bg-surface px-2 pt-2 flex flex-wrap gap-1" role="tablist" aria-label="Sample workbook sheets">
+                            <!-- Bottom Sheet Tabs -->
+                            <div class="border-t border-ink bg-surface px-2.5 pt-2 flex flex-wrap gap-1" role="tablist" aria-label="Sample workbook sheets">
                                 <button type="button" data-sheet="Copywriting" class="sheet-tab-btn px-2.5 py-1.5 font-mono text-[11px] border border-b-0 rounded-t-sm transition-colors bg-paper text-accent border-ink font-medium -mb-px">
                                     Copywriting
                                 </button>
@@ -231,84 +262,119 @@
                                 </button>
                             </div>
                         </div>
-                        <p class="mt-2.5 font-mono text-[11px] text-muted">
-                            Click any sheet tab above to inspect real rows from the workbook.
-                        </p>
+
+                        <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-muted">
+                            <span>Live sample rows from the actual workbook.</span>
+                            <span>80 sheets total</span>
+                        </div>
                     </div>
 
                 </div>
             </div>
         </section>
 
-        <!-- Full-Width 1px Divider -->
-        <hr class="border-t border-rule">
+        <!-- ==================== 3. HOW IT WORKS (3-STEP HORIZONTAL LEDGER) ==================== -->
+        <section id="how-it-works" class="bg-surface border-t border-b border-rule py-10 sm:py-12 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rule">
+                    <div class="pb-6 md:pb-0 md:pr-8">
+                        <span class="font-mono text-xs text-accent font-medium">STEP 01</span>
+                        <h2 class="font-sans text-base font-semibold text-ink mt-1.5 mb-1.5">Download &amp; open the .xlsx file</h2>
+                        <p class="text-sm text-muted">
+                            Save your local backup copy after checkout and open it in Microsoft Excel, Google Sheets, Apple Numbers, or LibreOffice.
+                        </p>
+                    </div>
+                    <div class="py-6 md:py-0 md:px-8">
+                        <span class="font-mono text-xs text-accent font-medium">STEP 02</span>
+                        <h2 class="font-sans text-base font-semibold text-ink mt-1.5 mb-1.5">Pick a topic tab or press Ctrl+F</h2>
+                        <p class="text-sm text-muted">
+                            Start on the DashBoard index sheet or jump straight into any of the 79 topic tabs like Copywriting, Facebook Ads, or E-Commerce.
+                        </p>
+                    </div>
+                    <div class="pt-6 md:pt-0 md:pl-8">
+                        <span class="font-mono text-xs text-accent font-medium">STEP 03</span>
+                        <h2 class="font-sans text-base font-semibold text-ink mt-1.5 mb-1.5">Copy, fill brackets, and run</h2>
+                        <p class="text-sm text-muted">
+                            Paste the prompt into ChatGPT or your preferred AI tool, replace placeholders with your own details, and refine the draft.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <!-- ==================== 3. EDITORIAL OVERVIEW + SPECIFICATION LEDGER ==================== -->
-        <section id="workbook" class="py-14 sm:py-20 px-5 sm:px-8">
+        <!-- ==================== 4. OVERVIEW & SPECIFICATION LEDGER ==================== -->
+        <section id="workbook" class="py-16 sm:py-20 px-5 sm:px-8">
             <div class="max-w-7xl mx-auto">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                     
-                    <!-- Left Column: Editorial Prose -->
-                    <div class="lg:col-span-6">
+                    <!-- Left: Clear Editorial Description -->
+                    <div class="lg:col-span-5">
                         <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
                             01 &middot; Overview
                         </p>
-                        <h2 class="display-h2 text-ink font-normal mb-6">
-                            What the workbook is, and how to use it.
+                        <h2 class="display-h2 text-ink font-normal mb-5">
+                            Built as a practical reference file, not a hype course.
                         </h2>
-                        <div class="space-y-4 text-base text-muted">
+                        <div class="space-y-4 text-sm sm:text-base text-muted">
                             <p>
-                                The ChatGPT Prompt Pack is a multi-sheet Excel workbook built so you do not have to stare at a blank chat window when drafting ads, emails, landing pages, or spreadsheet formulas. Every topic sits in its own tab, linked from a central DashBoard sheet, making it straightforward to search with Ctrl+F or filter by subject.
+                                The ChatGPT Prompt Pack groups prompt examples by business, marketing, social media, and productivity topics inside one clean spreadsheet. Instead of searching through scattered notes, you keep one searchable file on your computer or Google Drive.
                             </p>
                             <p>
-                                These prompts are structured starting points, not finished copy. To get useful output from ChatGPT or another AI tool, you will still replace bracketed placeholders with your own product details, audience context, tone, and constraints.
+                                Every entry is a starting point. You still supply your product facts, audience context, and edits so the output matches your business.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Right Column: Flat 1px-Bordered Key-Value Specification Ledger -->
-                    <div class="lg:col-span-6">
-                        <div class="border-t border-ink">
-                            <dl class="divide-y divide-rule border-b border-ink text-sm">
-                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                    <!-- Right: Flat Bordered Specification Table -->
+                    <div class="lg:col-span-7">
+                        <div class="border border-ink bg-paper rounded-sm">
+                            <div class="px-5 py-3 bg-surface border-b border-ink flex items-center justify-between">
+                                <span class="font-mono text-xs uppercase tracking-wider text-ink font-medium">Workbook Specifications</span>
+                                <span class="font-mono text-[11px] text-muted">ChatGPT Prompts.xlsx</span>
+                            </div>
+                            <dl class="divide-y divide-rule text-sm">
+                                <div class="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                                     <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">File format</dt>
                                     <dd class="sm:col-span-8 text-ink font-medium">Multi-sheet Excel workbook (.xlsx)</dd>
                                 </div>
-                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                <div class="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                                     <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Total sheets</dt>
                                     <dd class="sm:col-span-8 text-ink font-medium">80 (1 DashBoard index + 79 topic sheets)</dd>
                                 </div>
-                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                <div class="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                                     <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Entries</dt>
-                                    <dd class="sm:col-span-8 text-ink font-medium">32,680 total rows (29,375 unique entries)</dd>
+                                    <dd class="sm:col-span-8 text-ink font-medium">32,680 total rows (29,375 unique entries)*</dd>
                                 </div>
-                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                <div class="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                                     <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Software needed</dt>
                                     <dd class="sm:col-span-8 text-ink">Microsoft Excel, Google Sheets, Apple Numbers, or LibreOffice</dd>
                                 </div>
-                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+                                <div class="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
                                     <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">License</dt>
                                     <dd class="sm:col-span-8 text-ink">Personal use only (no resell rights or free giveaways)</dd>
                                 </div>
-                                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
-                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-muted pt-0.5">Price</dt>
+                                <div class="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 bg-accentTint/40">
+                                    <dt class="sm:col-span-4 font-mono text-xs uppercase tracking-wide text-accent pt-0.5">Price</dt>
                                     <dd class="sm:col-span-8 text-accent font-mono font-medium">&#8377;99 one-time payment</dd>
                                 </div>
                             </dl>
                         </div>
+                        <p class="mt-2.5 font-mono text-[11px] text-muted">
+                            *Listed totals are approximate and may vary slightly after periodic cleanup or deduplication.
+                        </p>
                     </div>
 
                 </div>
             </div>
         </section>
 
-        <!-- Full-Width 1px Divider -->
         <hr class="border-t border-rule">
 
-        <!-- ==================== 4. INTERACTIVE SHEET DIRECTORY ==================== -->
-        <section id="sheets" class="py-14 sm:py-20 px-5 sm:px-8">
+        <!-- ==================== 5. ORGANISED INTERACTIVE SHEET DIRECTORY ==================== -->
+        <section id="sheets" class="py-16 sm:py-20 px-5 sm:px-8">
             <div class="max-w-7xl mx-auto">
-                
+
+                <!-- Section Header -->
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                     <div>
                         <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
@@ -318,60 +384,50 @@
                             Inside the workbook
                         </h2>
                         <p class="text-sm sm:text-base text-muted max-w-xl">
-                            Browse the major topic tabs included in the .xlsx file. Filter by area or search by sheet name.
+                            Filter by category or search for a specific topic tab. Numbers on the right show exact row counts for major sheets.
                         </p>
                     </div>
                     <div id="sheet-count-readout" class="font-mono text-xs text-muted">
-                        Showing 52 sheets
+                        Showing 12 of 52 listed sheets (79 total in file)
                     </div>
                 </div>
 
-                <!-- Flat Filter Bar + Search Input -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-ink">
+                <!-- Controls Panel: Category Filter Buttons + Search Box -->
+                <div class="bg-surface border border-rule p-4 rounded-sm mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div id="directory-filters" class="flex flex-wrap gap-1.5">
-                        <button type="button" data-cat="All" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-accent bg-accent text-white transition-colors">
-                            All
-                        </button>
-                        <button type="button" data-cat="Marketing & Ads" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
-                            Marketing &amp; Ads
-                        </button>
-                        <button type="button" data-cat="Sales & Funnels" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
-                            Sales &amp; Funnels
-                        </button>
-                        <button type="button" data-cat="Social Media" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
-                            Social Media
-                        </button>
-                        <button type="button" data-cat="Business & SaaS" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
-                            Business &amp; SaaS
-                        </button>
-                        <button type="button" data-cat="Career & Productivity" class="dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors">
-                            Career &amp; Productivity
-                        </button>
+                        <!-- Rendered with live counts via JS -->
                     </div>
 
-                    <div class="w-full lg:w-72">
+                    <div class="w-full lg:w-72 relative">
                         <label for="sheet-search" class="sr-only">Search workbook sheets</label>
-                        <input id="sheet-search" type="text" placeholder="Filter sheets by name..." class="w-full px-3 py-2 text-sm bg-paper border border-rule focus:border-ink rounded-sm text-ink placeholder:text-muted">
+                        <input id="sheet-search" type="text" placeholder="Search topic tabs (e.g. Ads, Excel)..." class="w-full px-3.5 py-2 text-sm bg-paper border border-rule focus:border-ink rounded-sm text-ink placeholder:text-muted">
                     </div>
                 </div>
 
-                <!-- Dense Multi-Column Hairline-Bordered Index List -->
-                <div id="sheet-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-l border-rule">
-                    <!-- Populated via JavaScript -->
+                <!-- Clean Multi-Column Grid -->
+                <div id="sheet-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule bg-paper">
+                    <!-- Populated via JS -->
                 </div>
 
-                <p id="sheet-empty-state" class="hidden py-10 text-center font-mono text-xs text-muted border-b border-rule">
-                    No matching sheets found. Clear the search field to view all tabs.
+                <!-- Empty Search State -->
+                <p id="sheet-empty-state" class="hidden py-10 text-center font-mono text-xs text-muted border border-t-0 border-rule bg-paper">
+                    No matching sheets found. Clear the search box to see all topic tabs.
                 </p>
+
+                <!-- Expand / Collapse Toggle for Tidy Default Height -->
+                <div id="sheet-toggle-wrap" class="mt-6 flex justify-center">
+                    <button id="sheet-toggle-btn" type="button" class="px-5 py-2.5 font-mono text-xs font-medium text-ink bg-paper border border-ink hover:bg-surface rounded-sm transition-colors">
+                        Show all 52 listed sheets
+                    </button>
+                </div>
 
             </div>
         </section>
 
-        <!-- Full-Width 1px Divider -->
         <hr class="border-t border-rule">
 
-        <!-- ==================== 5. FIT COMPARISON TABLE ==================== -->
-        <section class="py-14 sm:py-20 px-5 sm:px-8">
+        <!-- ==================== 6. PRACTICAL FIT COMPARISON ==================== -->
+        <section class="py-16 sm:py-20 px-5 sm:px-8">
             <div class="max-w-7xl mx-auto">
                 <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
                     03 &middot; Practical Fit
@@ -380,47 +436,60 @@
                     Decide if this workbook fits your workflow.
                 </h2>
 
-                <!-- 2-Column Hairline Comparison Table -->
-                <div class="border-t border-b border-ink grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     
-                    <!-- Left: Who this fits -->
-                    <div class="py-6 md:pr-8">
-                        <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-medium pb-4 border-b border-rule">
-                            Who this fits
-                        </h3>
-                        <ul class="divide-y divide-rule text-sm text-ink">
-                            <li class="py-4">
-                                Freelancers, marketers, and business operators who want a searchable reference of topic-organized prompts in one file.
+                    <!-- Left Card: Who this fits -->
+                    <div class="border border-ink bg-paper rounded-sm">
+                        <div class="px-6 py-3.5 bg-accentTint border-b border-ink flex items-center justify-between">
+                            <h3 class="font-mono text-xs uppercase tracking-wider text-accent font-medium">
+                                Who this fits
+                            </h3>
+                            <span class="font-mono text-[11px] text-accent">Good match</span>
+                        </div>
+                        <ul class="divide-y divide-rule px-6 text-sm text-ink">
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium">+</span>
+                                <span>Freelancers, marketers, and business operators who want a searchable reference of topic-organized prompts in one file.</span>
                             </li>
-                            <li class="py-4">
-                                People comfortable opening an .xlsx file in Microsoft Excel or Google Sheets and searching across topic tabs.
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium">+</span>
+                                <span>People comfortable opening an .xlsx file in Microsoft Excel or Google Sheets and searching across topic tabs.</span>
                             </li>
-                            <li class="py-4">
-                                Writers and operators who treat prompts as drafts and are willing to plug in their own product details, audience, and tone.
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium">+</span>
+                                <span>Writers and operators who treat prompts as drafts and plug in their own product details, audience, and tone.</span>
                             </li>
-                            <li class="py-4">
-                                Buyers looking for a low-cost, one-time reference workbook without a recurring monthly subscription.
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium">+</span>
+                                <span>Buyers looking for a low-cost, one-time reference workbook without a recurring monthly subscription.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- Right: Who should skip it -->
-                    <div class="py-6 md:pl-8">
-                        <h3 class="font-mono text-xs uppercase tracking-wider text-muted font-medium pb-4 border-b border-rule">
-                            Who should skip it
-                        </h3>
-                        <ul class="divide-y divide-rule text-sm text-muted">
-                            <li class="py-4">
-                                Anyone expecting copy-paste prompts to produce finished campaigns or guaranteed revenue without editing or testing.
+                    <!-- Right Card: Who should skip it -->
+                    <div class="border border-rule bg-surface/50 rounded-sm">
+                        <div class="px-6 py-3.5 bg-surface border-b border-rule flex items-center justify-between">
+                            <h3 class="font-mono text-xs uppercase tracking-wider text-muted font-medium">
+                                Who should skip it
+                            </h3>
+                            <span class="font-mono text-[11px] text-muted">Not a match</span>
+                        </div>
+                        <ul class="divide-y divide-rule px-6 text-sm text-muted">
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-muted">&minus;</span>
+                                <span>Anyone expecting copy-paste prompts to produce finished campaigns or guaranteed results without editing or testing.</span>
                             </li>
-                            <li class="py-4">
-                                People looking for a video course, live coaching, or a custom software app rather than a spreadsheet workbook.
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-muted">&minus;</span>
+                                <span>People looking for a video course, live coaching, or a custom software app rather than a spreadsheet workbook.</span>
                             </li>
-                            <li class="py-4">
-                                Sellers looking for PLR, resale, or free giveaway rights&mdash;this license is strictly for personal use only, with no resell rights or free giveaways allowed.
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-muted">&minus;</span>
+                                <span>Sellers looking for PLR, resale, or free giveaway rights&mdash;this license is strictly for personal use only.</span>
                             </li>
-                            <li class="py-4">
-                                Anyone who does not use spreadsheet software or prefers not to maintain a separate ChatGPT or AI account.
+                            <li class="py-4 flex items-start gap-3">
+                                <span class="font-mono text-muted">&minus;</span>
+                                <span>Anyone who does not use spreadsheet software or prefers not to maintain a separate ChatGPT or AI account.</span>
                             </li>
                         </ul>
                     </div>
@@ -429,130 +498,162 @@
             </div>
         </section>
 
-        <!-- ==================== 6. PRICING & DIRECT CHECKOUT ==================== -->
-        <section id="pricing" class="bg-surface border-t border-b border-ink py-14 sm:py-20 px-5 sm:px-8">
+        <!-- ==================== 7. PRICING & CHECKOUT BLOCK ==================== -->
+        <section id="pricing" class="bg-surface border-t border-b border-ink py-16 sm:py-20 px-5 sm:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="bg-paper border border-ink rounded-sm grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Left: Offer & Direct Action -->
+                    <div class="lg:col-span-5 p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between">
+                        <div>
+                            <p class="font-mono text-xs uppercase tracking-wider text-accent mb-3">
+                                04 &middot; One-Time Purchase
+                            </p>
+                            <div class="display-price text-ink mb-3">
+                                &#8377;99
+                            </div>
+                            <p class="text-sm sm:text-base text-muted mb-8">
+                                Pay once via SuperProfile. No recurring subscription or hidden monthly fees.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button type="button" class="open-checkout-modal w-full inline-flex items-center justify-center px-6 py-4 text-base font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
+                                Buy ChatGPT Prompt Pack &mdash; &#8377;99
+                            </button>
+                            <p class="font-mono text-[11px] text-muted text-center">
+                                Review and accept the Product Terms before checkout opens.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Structured Before-You-Buy Notes -->
+                    <div class="lg:col-span-7 p-7 sm:p-10">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-ink font-medium pb-4 border-b border-rule mb-5">
+                            Before you buy &middot; Important details
+                        </h3>
+                        <ul class="space-y-4 text-sm text-ink">
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium mt-0.5">01</span>
+                                <span><strong>Download &amp; back up immediately:</strong> Digital .xlsx file delivered via SuperProfile. Save a local copy right after purchase as cloud links may be removed at any time.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium mt-0.5">02</span>
+                                <span><strong>Software required:</strong> Opens in Microsoft Excel, Google Sheets, Apple Numbers, or LibreOffice Calc.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium mt-0.5">03</span>
+                                <span><strong>Separate AI account:</strong> You need your own ChatGPT or AI service account; AI tools are not included and results vary.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium mt-0.5">04</span>
+                                <span><strong>Personal use only:</strong> No resell rights, free giveaways, sharing, redistribution, or sublicensing are allowed.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="font-mono text-accent font-medium mt-0.5">05</span>
+                                <span><strong>Direct support:</strong> Questions before or after purchase? Email <a href="mailto:Work@mindmint.co.in" class="underline decoration-ink underline-offset-4 hover:text-accent">Work@mindmint.co.in</a>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. TWO-COLUMN FAQ & SUPPORT ==================== -->
+        <section id="faq" class="py-16 sm:py-20 px-5 sm:px-8">
             <div class="max-w-7xl mx-auto">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                     
-                    <!-- Left Column: Price & Direct Checkout CTA -->
-                    <div class="lg:col-span-6">
-                        <p class="font-mono text-xs uppercase tracking-wider text-accent mb-3">
-                            ONE-TIME PURCHASE
+                    <!-- Left Column: Heading + Support Card -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-24">
+                        <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
+                            05 &middot; Questions
                         </p>
-                        <div class="display-price text-ink mb-4">
-                            &#8377;99
-                        </div>
-                        <p class="text-base text-muted mb-8 max-w-md">
-                            Pay once through SuperProfile. No subscription.
+                        <h2 class="display-h2 text-ink font-normal mb-4">
+                            Frequently asked questions
+                        </h2>
+                        <p class="text-sm text-muted mb-6">
+                            Straight answers about file format, usage rules, and checkout delivery.
                         </p>
-                        <button type="button" class="open-checkout-modal inline-flex items-center justify-center px-7 py-4 text-base font-medium text-white bg-accent hover:bg-accentHover rounded-sm transition-colors">
-                            Buy ChatGPT Prompt Pack &mdash; &#8377;99
-                        </button>
-                    </div>
 
-                    <!-- Right Column: Practical Purchase Notes -->
-                    <div class="lg:col-span-6 lg:border-l lg:border-rule lg:pl-12">
-                        <h3 class="font-mono text-xs uppercase tracking-wider text-muted mb-4">
-                            Before you buy
-                        </h3>
-                        <ul class="space-y-3.5 text-sm text-ink">
-                            <li class="flex items-start gap-3">
-                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
-                                <span>Digital .xlsx file delivered via SuperProfile. Download and save a local backup copy immediately after purchase.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
-                                <span>Requires spreadsheet software such as Microsoft Excel, Google Sheets, Apple Numbers, or LibreOffice.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
-                                <span>Requires your own separate ChatGPT or AI service account; AI tools are not included.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
-                                <span>Licensed strictly for personal use only. No resell rights, free giveaways, redistribution, or sublicensing are allowed.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="font-mono text-accent mt-0.5">&mdash;</span>
-                                <span>Questions before or after purchase? Email <a href="mailto:Work@mindmint.co.in" class="underline decoration-ink underline-offset-4 hover:text-accent">Work@mindmint.co.in</a>.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 7. FREQUENTLY ASKED QUESTIONS ==================== -->
-        <section class="py-14 sm:py-20 px-5 sm:px-8">
-            <div class="max-w-4xl mx-auto">
-                <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">
-                    04 &middot; Questions
-                </p>
-                <h2 class="display-h2 text-ink font-normal mb-8">
-                    Frequently asked questions
-                </h2>
-
-                <!-- Flat Accordion with 1px Horizontal Rules -->
-                <div class="border-t border-ink divide-y divide-rule border-b border-ink">
-                    
-                    <div class="faq-item">
-                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
-                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
-                                What software do I need to open the workbook?
-                            </span>
-                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
-                        </button>
-                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
-                            Any standard spreadsheet application that opens .xlsx files, including Microsoft Excel, Google Sheets (free), Apple Numbers, or LibreOffice Calc.
+                        <div class="border border-rule bg-surface p-5 rounded-sm">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">
+                                Need help?
+                            </div>
+                            <p class="text-sm text-ink mb-3">
+                                Reach MindMint directly with any pre-purchase or order question.
+                            </p>
+                            <a href="mailto:Work@mindmint.co.in" class="font-mono text-xs font-medium text-accent underline underline-offset-4 hover:text-accentHover">
+                                Work@mindmint.co.in
+                            </a>
                         </div>
                     </div>
 
-                    <div class="faq-item">
-                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
-                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
-                                Do I need to edit the prompts before using them?
-                            </span>
-                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
-                        </button>
-                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
-                            Yes. Prompts are structured starting points. Many include bracketed fields like [product], [company], or [audience], and you should adjust the details and instructions to match your specific context.
-                        </div>
-                    </div>
+                    <!-- Right Column: Clean Hairline Accordion -->
+                    <div class="lg:col-span-8">
+                        <div class="border-t border-ink divide-y divide-rule border-b border-ink">
 
-                    <div class="faq-item">
-                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
-                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
-                                How is payment and file delivery handled?
-                            </span>
-                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
-                        </button>
-                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
-                            Payment and delivery are handled through the linked SuperProfile checkout page. Check the delivery method and access details displayed on the checkout platform at the time of purchase.
-                        </div>
-                    </div>
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                                    <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                        What software do I need to open the workbook?
+                                    </span>
+                                    <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                                </button>
+                                <div class="faq-panel hidden pb-5 text-sm text-muted">
+                                    Any standard spreadsheet application that opens .xlsx files, including Microsoft Excel, Google Sheets (free), Apple Numbers, or LibreOffice Calc.
+                                </div>
+                            </div>
 
-                    <div class="faq-item">
-                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
-                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
-                                Can I resell or redistribute this workbook?
-                            </span>
-                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
-                        </button>
-                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
-                            No. This workbook is strictly for personal use only. Purchase does not grant resell rights, free giveaway permissions, sharing, redistribution, or sublicensing rights.
-                        </div>
-                    </div>
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                                    <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                        Do I need to edit the prompts before using them?
+                                    </span>
+                                    <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                                </button>
+                                <div class="faq-panel hidden pb-5 text-sm text-muted">
+                                    Yes. Prompts are structured starting points. Many include bracketed fields like [product], [company], or [audience], and you should adjust the details and instructions to match your specific context.
+                                </div>
+                            </div>
 
-                    <div class="faq-item">
-                        <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
-                            <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
-                                How do I contact MindMint if I have a question?
-                            </span>
-                            <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
-                        </button>
-                        <div class="faq-panel hidden pb-5 text-sm text-muted max-w-2xl">
-                            Send an email to <a href="mailto:Work@mindmint.co.in" class="text-ink underline underline-offset-4 hover:text-accent">Work@mindmint.co.in</a> with your order details or question.
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                                    <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                        How is payment and file delivery handled?
+                                    </span>
+                                    <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                                </button>
+                                <div class="faq-panel hidden pb-5 text-sm text-muted">
+                                    Payment and delivery are handled through the linked SuperProfile checkout page. Check the delivery method and access details displayed on the checkout platform at purchase, and download a local backup copy immediately.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                                    <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                        Can I resell or give away this workbook for free?
+                                    </span>
+                                    <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                                </button>
+                                <div class="faq-panel hidden pb-5 text-sm text-muted">
+                                    No. This workbook is strictly for personal use only. Purchase does not grant resell rights, free giveaway permissions, sharing, redistribution, or sublicensing rights.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left gap-4 group" aria-expanded="false">
+                                    <span class="text-base font-medium text-ink group-hover:text-accent transition-colors">
+                                        How do I contact MindMint if I have a question?
+                                    </span>
+                                    <span class="faq-symbol font-mono text-lg text-muted flex-shrink-0">+</span>
+                                </button>
+                                <div class="faq-panel hidden pb-5 text-sm text-muted">
+                                    Send an email to <a href="mailto:Work@mindmint.co.in" class="text-ink underline underline-offset-4 hover:text-accent">Work@mindmint.co.in</a> with your order details or question.
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
@@ -562,13 +663,13 @@
 
     </main>
 
-    <!-- ==================== 8. FOOTER ==================== -->
+    <!-- ==================== 9. STRUCTURED FOOTER ==================== -->
     <footer class="border-t border-rule bg-paper py-12 px-5 sm:px-8">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-rule">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-rule">
                 
-                <!-- Left: Flat Logo + Contact Email -->
-                <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                <!-- Brand & Notice -->
+                <div class="md:col-span-6 space-y-3">
                     <a href="#" class="inline-flex items-center gap-2.5" aria-label="mindmint.co.in">
                         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <rect x="0.5" y="0.5" width="19" height="19" stroke="#111111" stroke-width="1"/>
@@ -581,27 +682,51 @@
                             <span class="text-accent">m</span>ind<span class="text-accent">m</span>int<span class="text-muted">.co.in</span>
                         </span>
                     </a>
-                    <span class="font-mono text-xs text-muted">
-                        Contact: <a href="mailto:Work@mindmint.co.in" class="text-ink underline underline-offset-4 hover:text-accent">Work@mindmint.co.in</a>
-                    </span>
+                    <p class="text-xs text-muted max-w-md">
+                        MindMint (mindmint.co.in). Not affiliated with or endorsed by OpenAI or any spreadsheet or AI service provider.
+                    </p>
                 </div>
 
-                <!-- Right: Navigation Links -->
-                <nav class="flex flex-wrap items-center gap-6 text-sm text-muted">
-                    <a href="#workbook" class="hover:text-ink transition-colors">Workbook</a>
-                    <a href="#sheets" class="hover:text-ink transition-colors">Sheets</a>
-                    <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
-                    <button type="button" class="open-terms-modal hover:text-ink transition-colors">Terms</button>
-                    <button type="button" class="open-checkout-modal text-accent font-medium hover:text-accentHover transition-colors">Checkout</button>
-                </nav>
+                <!-- Navigation -->
+                <div class="md:col-span-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">Sections</div>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#how-it-works" class="hover:text-ink transition-colors">How it works</a></li>
+                        <li><a href="#workbook" class="hover:text-ink transition-colors">Overview &amp; Specs</a></li>
+                        <li><a href="#sheets" class="hover:text-ink transition-colors">Workbook Sheets</a></li>
+                        <li><a href="#pricing" class="hover:text-ink transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal & Contact -->
+                <div class="md:col-span-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-muted mb-3">Support &amp; Legal</div>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><button type="button" class="open-terms-modal hover:text-ink transition-colors">Product Terms &amp; Conditions</button></li>
+                        <li><button type="button" class="open-checkout-modal text-accent font-medium hover:text-accentHover transition-colors">Checkout &mdash; &#8377;99</button></li>
+                        <li><a href="mailto:Work@mindmint.co.in" class="font-mono text-xs text-ink underline underline-offset-4 hover:text-accent">Work@mindmint.co.in</a></li>
+                    </ul>
+                </div>
+
             </div>
 
-            <!-- Bottom Fine Print -->
-            <p class="pt-6 font-mono text-xs text-muted">
-                MindMint (mindmint.co.in). Not affiliated with or endorsed by OpenAI or any spreadsheet or AI service provider.
-            </p>
+            <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-muted">
+                <span>&copy; 2026 MindMint (mindmint.co.in)</span>
+                <span>ChatGPT Prompt Pack (.xlsx) &middot; Personal Use License</span>
+            </div>
         </div>
     </footer>
+
+    <!-- ==================== MOBILE STICKY BOTTOM CTA BAR ==================== -->
+    <div id="mobile-sticky-bar" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper border-t border-ink px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-muted">ChatGPT Prompt Pack</div>
+            <div class="font-mono text-sm font-medium text-ink">&#8377;99 &middot; One-time</div>
+        </div>
+        <button type="button" class="open-checkout-modal px-5 py-2.5 text-xs font-medium text-white bg-accent hover:bg-accentHover rounded-sm">
+            Get Workbook &mdash; &#8377;99
+        </button>
+    </div>
 
     <!-- ==================== TERMS & CONDITIONS CHECKOUT MODAL ==================== -->
     <div id="terms-checkout-modal" class="hidden fixed inset-0 z-50 bg-ink/70 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
@@ -625,7 +750,7 @@
                 </button>
             </div>
 
-            <!-- Scrollable Terms Content -->
+            <!-- Scrollable Clauses (1–8) -->
             <div class="overflow-y-auto px-5 sm:px-6 py-5 space-y-5 text-sm">
                 <p class="text-muted">
                     These general product terms explain what to expect when you purchase the ChatGPT Prompt Pack. They are not legal advice and do not guarantee particular rights in any jurisdiction.
@@ -733,7 +858,7 @@
         (function () {
             'use strict';
 
-            // 1. Mobile Navigation Toggle
+            // 1. Mobile Navigation Drawer
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
 
@@ -751,7 +876,7 @@
                 });
             }
 
-            // 2. Hero Interactive Spreadsheet Preview
+            // 2. Interactive Spreadsheet Preview with Formula Bar
             const previewData = {
                 'Copywriting': [
                     'What is the purpose of a copywriting strategy, and why is it important for businesses to have one?',
@@ -786,6 +911,9 @@
             };
 
             const previewRowsContainer = document.getElementById('preview-rows');
+            const previewSheetBadge = document.getElementById('preview-sheet-badge');
+            const previewCellRef = document.getElementById('preview-cell-ref');
+            const previewFormulaText = document.getElementById('preview-formula-text');
             const sheetTabButtons = document.querySelectorAll('.sheet-tab-btn');
 
             function copyTextSafe(text, buttonEl) {
@@ -805,7 +933,7 @@
                         buttonEl.textContent = originalLabel;
                         buttonEl.classList.remove('bg-accentTint', 'text-accent', 'border-accent');
                     }, 1500);
-                } catch (e) {
+                } catch (err) {
                     buttonEl.textContent = 'Error';
                 }
                 document.body.removeChild(textarea);
@@ -814,10 +942,21 @@
             function renderPreviewSheet(sheetName) {
                 const rows = previewData[sheetName] || [];
                 previewRowsContainer.innerHTML = '';
+                previewSheetBadge.textContent = `Sheet: ${sheetName}`;
+
+                if (rows.length > 0) {
+                    previewCellRef.textContent = 'A1';
+                    previewFormulaText.textContent = rows[0];
+                }
 
                 rows.forEach((promptText, idx) => {
                     const rowEl = document.createElement('div');
-                    rowEl.className = 'grid grid-cols-12 items-start text-xs hover:bg-surface/50 transition-colors';
+                    rowEl.className = 'grid grid-cols-12 items-start text-xs hover:bg-surface/60 transition-colors cursor-pointer';
+
+                    rowEl.addEventListener('click', () => {
+                        previewCellRef.textContent = `A${idx + 1}`;
+                        previewFormulaText.textContent = promptText;
+                    });
 
                     const numCell = document.createElement('div');
                     numCell.className = 'col-span-1 py-3 text-center font-mono text-[11px] text-muted border-r border-rule self-stretch';
@@ -834,7 +973,12 @@
                     copyBtn.type = 'button';
                     copyBtn.className = 'px-2 py-1 font-mono text-[11px] border border-rule bg-paper text-ink hover:border-ink rounded-sm transition-colors';
                     copyBtn.textContent = 'Copy';
-                    copyBtn.addEventListener('click', () => copyTextSafe(promptText, copyBtn));
+                    copyBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        previewCellRef.textContent = `A${idx + 1}`;
+                        previewFormulaText.textContent = promptText;
+                        copyTextSafe(promptText, copyBtn);
+                    });
 
                     actionCell.appendChild(copyBtn);
                     rowEl.appendChild(numCell);
@@ -856,7 +1000,7 @@
 
             renderPreviewSheet('Copywriting');
 
-            // 3. Interactive Sheet Directory
+            // 3. Organised Sheet Directory with Category Counts & Expand/Collapse
             const sheetsList = [
                 { name: 'E-Commerce', cat: 'Business & SaaS', count: '1,404' },
                 { name: 'Sales Funnel', cat: 'Sales & Funnels', count: '1,069' },
@@ -912,14 +1056,52 @@
                 { name: 'Learn English', cat: 'Career & Productivity', count: '' }
             ];
 
+            const categories = [
+                'All',
+                'Marketing & Ads',
+                'Sales & Funnels',
+                'Social Media',
+                'Business & SaaS',
+                'Career & Productivity'
+            ];
+
+            const dirFiltersWrap = document.getElementById('directory-filters');
             const dirGrid = document.getElementById('sheet-directory-grid');
             const dirCount = document.getElementById('sheet-count-readout');
             const dirEmpty = document.getElementById('sheet-empty-state');
-            const dirFilterBtns = document.querySelectorAll('.dir-filter-btn');
             const searchInput = document.getElementById('sheet-search');
+            const toggleWrap = document.getElementById('sheet-toggle-wrap');
+            const toggleBtn = document.getElementById('sheet-toggle-btn');
 
+            const DEFAULT_VISIBLE = 12;
             let activeCategory = 'All';
             let searchQuery = '';
+            let isExpanded = false;
+
+            function getCategoryCount(cat) {
+                if (cat === 'All') return sheetsList.length;
+                return sheetsList.filter(s => s.cat === cat).length;
+            }
+
+            function renderFilterButtons() {
+                dirFiltersWrap.innerHTML = '';
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isActive = cat === activeCategory;
+                    btn.className = isActive
+                        ? 'px-3 py-1.5 text-xs font-medium rounded-sm border border-accent bg-accent text-white transition-colors'
+                        : 'px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors';
+                    btn.textContent = `${cat} (${getCategoryCount(cat)})`;
+                    btn.addEventListener('click', () => {
+                        activeCategory = cat;
+                        isExpanded = false;
+                        renderFilterButtons();
+                        renderDirectory();
+                    });
+                    dirFiltersWrap.appendChild(btn);
+                });
+            }
 
             function renderDirectory() {
                 const q = searchQuery.trim().toLowerCase();
@@ -929,16 +1111,21 @@
                     return matchesCat && matchesSearch;
                 });
 
+                const shouldLimit = !isExpanded && activeCategory === 'All' && !q && filtered.length > DEFAULT_VISIBLE;
+                const visibleItems = shouldLimit ? filtered.slice(0, DEFAULT_VISIBLE) : filtered;
+
                 dirGrid.innerHTML = '';
-                dirCount.textContent = `Showing ${filtered.length} of ${sheetsList.length} listed sheets (79 total in file)`;
+                dirCount.textContent = `Showing ${visibleItems.length} of ${filtered.length} listed sheets (79 total in file)`;
 
                 if (filtered.length === 0) {
                     dirEmpty.classList.remove('hidden');
+                    toggleWrap.classList.add('hidden');
                     return;
                 }
+
                 dirEmpty.classList.add('hidden');
 
-                filtered.forEach(item => {
+                visibleItems.forEach(item => {
                     const cell = document.createElement('div');
                     cell.className = 'p-4 border-r border-b border-rule flex items-baseline justify-between gap-3 hover:bg-surface/60 transition-colors';
 
@@ -964,17 +1151,21 @@
 
                     dirGrid.appendChild(cell);
                 });
+
+                // Toggle button visibility
+                if (activeCategory === 'All' && !q && filtered.length > DEFAULT_VISIBLE) {
+                    toggleWrap.classList.remove('hidden');
+                    toggleBtn.textContent = isExpanded
+                        ? `Show fewer sheets (${DEFAULT_VISIBLE})`
+                        : `Show all ${filtered.length} listed sheets`;
+                } else {
+                    toggleWrap.classList.add('hidden');
+                }
             }
 
-            dirFilterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeCategory = btn.dataset.cat;
-                    dirFilterBtns.forEach(b => {
-                        b.className = 'dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-rule bg-paper text-muted hover:border-ink hover:text-ink transition-colors';
-                    });
-                    btn.className = 'dir-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border border-accent bg-accent text-white transition-colors';
-                    renderDirectory();
-                });
+            toggleBtn.addEventListener('click', () => {
+                isExpanded = !isExpanded;
+                renderDirectory();
             });
 
             searchInput.addEventListener('input', (e) => {
@@ -982,6 +1173,7 @@
                 renderDirectory();
             });
 
+            renderFilterButtons();
             renderDirectory();
 
             // 4. Flat FAQ Accordion
